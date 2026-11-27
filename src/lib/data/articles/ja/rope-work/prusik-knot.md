@@ -15,7 +15,10 @@ published: true
 
 ## 結び方（ループ）
 
-あらかじめ輪にしたロープ（スリングなど）で結ぶ方法です。
+あらかじめ輪にしたロープ（プルージックコード）で結ぶ方法です。  
+プルージックコードの作り方は[二重テグス結び](./double-fishermans-knot)を参照してください。
+
+<link-card category="rope-work" slug="double-fishermans-knot"></link-card>
 
 <figure>
   <img src="/images/articles/rope-work/prusik-knot/step1-1.webp" alt="プルージック・ノットの手順（ループ）1">

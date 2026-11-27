@@ -76,3 +76,9 @@ published: true
 ![ステルス張りの完成形](/images/articles/tarp/stealth/final-side.webp)
 
 就寝時は、B5・D5のガイロープを外してカラビナで留め、C5のガイロープを後方のペグに掛け直すと入口をほぼクローズできます。
+
+## おすすめのロープワーク
+
+<link-card category="rope-work" slug="siberian-hitch"></link-card>
+
+<link-card category="rope-work" slug="taut-line-hitch"></link-card>

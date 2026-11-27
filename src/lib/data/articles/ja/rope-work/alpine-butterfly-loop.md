@@ -1,7 +1,7 @@
 ---
 title: '中間者結び (Alpine Butterfly)'
 description: 'ロープの中間に輪を作る結びです。'
-tags: ['ロープワーク基礎', '登山']
+tags: ['ロープワーク基礎', 'キャンプ', '登山']
 thumbnail: '/images/articles/rope-work/alpine-butterfly-loop/final.webp'
 published: true
 ---

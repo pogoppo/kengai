@@ -1,7 +1,7 @@
 ---
 title: '巻き結び (Clove Hitch)'
 description: 'ポールなどに巻きつけるシンプルな結びです。'
-tags: ['ロープワーク基礎']
+tags: ['ロープワーク基礎', 'キャンプ']
 thumbnail: '/images/articles/rope-work/clove-hitch/final.webp'
 published: true
 ---

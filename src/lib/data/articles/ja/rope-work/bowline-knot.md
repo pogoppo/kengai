@@ -1,7 +1,7 @@
 ---
 title: 'もやい結び (Bowline Knot)'
 description: 'ロープの先端に輪を作る汎用的な結びです。'
-tags: ['ロープワーク基礎', '登山']
+tags: ['ロープワーク基礎', 'キャンプ', '登山']
 thumbnail: '/images/articles/rope-work/bowline-knot/final.webp'
 published: true
 ---
