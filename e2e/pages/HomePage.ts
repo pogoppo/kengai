@@ -11,7 +11,7 @@ export class HomePage extends BasePage {
 		super(page);
 		this.searchInput = page.locator('input[type="search"]');
 		this.searchButton = page.locator('.search-button');
-		this.groupLinks = page.locator('.groups a');
+		this.groupLinks = page.locator('.features a[href*="/group/"]');
 		this.categoryChips = page.locator('.categories a');
 	}
 
@@ -25,7 +25,7 @@ export class HomePage extends BasePage {
 	}
 
 	async clickGroupBySlug(slug: string) {
-		await this.page.locator(`.groups a[href*="/group/${slug}"]`).click();
+		await this.page.locator(`.features a[href*="/group/${slug}"]`).click();
 	}
 
 	async clickCategory(index: number) {

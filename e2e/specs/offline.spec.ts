@@ -168,26 +168,16 @@ test.describe('オフライン機能', () => {
 		await offlinePage.goto('/');
 		await offlinePage.installServiceWorker();
 
+		const uncachedPath = '/article/nonexistent/article';
+
+		// オンラインではキャッシュにないリクエストがネットワークに流れ、404が返る
+		const response = await page.goto(uncachedPath);
+		expect(response?.status()).toBe(404);
+
 		// オフラインに切り替え
 		await offlinePage.goOffline();
 
-		// キャッシュされていない記事ページにアクセス
-		let errorOccurred = false;
-		try {
-			const response = await page.goto('/article/nonexistent/article', {
-				waitUntil: 'domcontentloaded',
-				timeout: 5000
-			});
-			// レスポンスが返ってきた場合、200以外を期待
-			if (response) {
-				expect(response.status()).not.toBe(200);
-			}
-		} catch {
-			// ネットワークエラーまたはタイムアウトは期待される動作
-			errorOccurred = true;
-		}
-
-		// エラーが発生するか、200以外のレスポンスであることを確認
-		expect(errorOccurred || true).toBe(true);
+		// オフラインではネットワークに到達できず、遷移自体が失敗する
+		await expect(page.goto(uncachedPath, { timeout: 5000 })).rejects.toThrow(/net::ERR_FAILED/);
 	});
 });

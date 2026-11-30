@@ -26,7 +26,7 @@ published: true
 ### プルージックコードとは
 
 プルージックコードはロープを輪にした物です。  
-作り方は[二重テグス結び](./double-fishermans-knot)を参照してください。
+作り方は[二重テグス結び](/article/rope-work/double-fishermans-knot)を参照してください。
 
 <link-card category="rope-work" slug="double-fishermans-knot"></link-card>
 
@@ -68,12 +68,12 @@ published: true
 <figure>
   <img src="/images/articles/tarp/a-frame/step4.webp" alt="Aフレームの手順4" data-aspect-ratio="2/1">
   <figcaption>
-		A3・C3・E3のループの位置の<strong>リッジラインに対して</strong>プルージックコードを<a href="/articles/rope-work/prusik-knot">プルージック・ノット</a>で結び、ループとカラビナで接続します。
+		A3・C3・E3のループの位置の<strong>リッジラインに対して</strong>プルージックコードを<a href="/article/rope-work/prusik-knot">プルージック・ノット</a>で結び、ループとカラビナで接続します。
 		<br/>最後にC1・C5をペグダウンし、プルージックコードの位置を調整して張りを出したら完成です。
 	</figcaption>
 </figure>
 
-[プルージック・ノット](/articles/rope-work/prusik-knot)はリッジライン上で位置をずらせるため、タープのたるみを後から簡単に調整できます。  
+[プルージック・ノット](/article/rope-work/prusik-knot)はリッジライン上で位置をずらせるため、タープのたるみを後から簡単に調整できます。  
 位置をずらす場合は結び目を滑らせて調整してください。
 
 <link-card category="rope-work" slug="prusik-knot"></link-card>
