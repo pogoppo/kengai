@@ -44,13 +44,14 @@
 	</SectionBasic>
 
 	<SectionBasic continuously={true}>
-		<ul class="categories">
-			{#each data.categories as category (category)}
+		<ul class="features">
+			{#each data.features as feature (feature.href)}
 				<li>
-					<Chip
-						href={`category/${category}`}
-						label={categoryLabel(category)}
-						icon={categoryIcon(category)}
+					<LinkCard
+						label={feature.label}
+						description={feature.description}
+						image={feature.image}
+						href={feature.href}
 					/>
 				</li>
 			{/each}
@@ -58,14 +59,13 @@
 	</SectionBasic>
 
 	<SectionBasic continuously={true}>
-		<ul class="groups">
-			{#each data.groups as group (group.slug)}
+		<ul class="categories">
+			{#each data.categories as category (category)}
 				<li>
-					<LinkCard
-						label={group.label}
-						description={group.description}
-						image={group.image}
-						href={`group/${group.slug}`}
+					<Chip
+						href={`category/${category}`}
+						label={categoryLabel(category)}
+						icon={categoryIcon(category)}
 					/>
 				</li>
 			{/each}
@@ -96,7 +96,7 @@
 		aspect-ratio: 60 / 65;
 		height: 65px;
 	}
-	.groups {
+	.features {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(167px, 1fr));
 		grid-template-rows: 1fr;

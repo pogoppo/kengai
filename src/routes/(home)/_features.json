@@ -1,0 +1,27 @@
+[
+	{
+		"key": "_mock",
+		"image": "/images/examples/dummyimage-500x300.png",
+		"href": "/group/_mock"
+	},
+	{
+		"key": "rope-work-basic",
+		"image": "/images/groups/rope-work-basic.webp",
+		"href": "/group/rope-work-basic"
+	},
+	{
+		"key": "rope-work",
+		"image": "/images/categories/rope-work.webp",
+		"href": "/category/rope-work"
+	},
+	{
+		"key": "tarp-camping-basic",
+		"image": "/images/groups/tarp-camping-basic.webp",
+		"href": "/group/tarp-camping-basic"
+	},
+	{
+		"key": "tarp",
+		"image": "/images/categories/tarp.webp",
+		"href": "/category/tarp"
+	}
+]

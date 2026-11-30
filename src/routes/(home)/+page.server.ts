@@ -1,8 +1,31 @@
 import type { PageServerLoad } from './$types';
-import { groups } from '#lib/data/groups/index.js';
+import type { Path } from '$app/types';
 import { articleRepository } from '#lib/repositories/article.js';
+import { unsafeMessages } from '#lib/utils/i18n.js';
+import featuresData from './_features.json';
 
 const PRIORITIZED = ['_mock', 'tarp', 'rope-work'];
+
+type Feature = {
+	label: string;
+	description: string;
+	image: string;
+	href: Path;
+};
+
+function createFeatures(): Feature[] {
+	return (
+		featuresData
+			// アンダースコアで始まるフィーチャーはプロダクション以外の場合のみ含める
+			.filter((feature) => import.meta.env.MODE !== 'production' || !feature.key.startsWith('_'))
+			.map((feature) => ({
+				label: unsafeMessages(`home.feature.${feature.key}.label`),
+				description: unsafeMessages(`home.feature.${feature.key}.description`),
+				image: feature.image,
+				href: feature.href as Path
+			}))
+	);
+}
 
 export const load: PageServerLoad = () => {
 	const categories = articleRepository.getAllCategories();
@@ -21,7 +44,7 @@ export const load: PageServerLoad = () => {
 	});
 
 	return {
-		groups,
+		features: createFeatures(),
 		categories
 	};
 };
