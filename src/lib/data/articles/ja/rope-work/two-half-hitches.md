@@ -1,5 +1,5 @@
 ---
-title: 'ふた結び (Two Half Hitches)'
+title: 'ふた結び・ふた回りふた結び (Two Half Hitches)'
 description: 'ポールやリングに繋ぐ際に便利な結びです。'
 tags: ['ロープワーク基礎', 'キャンプ']
 thumbnail: '/images/articles/rope-work/two-half-hitches/final.webp'
@@ -39,3 +39,10 @@ published: true
 ## 完成形
 
 ![ふた結びの完成形](/images/articles/rope-work/two-half-hitches/final.webp)
+
+### ふた回りふた結び (Round Turn & Two Half Hitches)
+
+ふた回りふた結びは通常より強固にしたい場合に使います。  
+違いは最初の輪を二重にするだけで、後は通常のふた結びと同じ手順です。
+
+![ふた結びの完成形2](/images/articles/rope-work/two-half-hitches/final2.webp)

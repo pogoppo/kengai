@@ -33,6 +33,17 @@ published: true
   <figcaption>通したロープを引いてテンションをかけ、最後に<a href="/article/rope-work/clove-hitch">巻き結び</a>などで末端処理を行い完成です。</figcaption>
 </figure>
 
+<link-card category="rope-work" slug="clove-hitch"></link-card>
+
 ## 完成形
 
-![南京結びの完成形](/images/articles/rope-work/truckers-hitch/final.webp)
+![南京結びの完成形1](/images/articles/rope-work/truckers-hitch/final.webp)
+
+### ふた結びでの末端処理
+
+![南京結びの完成形2](/images/articles/rope-work/truckers-hitch/final2.webp)
+
+巻き結びで行っていた末端処理は[ふた結び](/article/rope-work/two-half-hitches)でも行えます。  
+長さが足りない場合や木に巻き付ける場合などに便利です。
+
+<link-card category="rope-work" slug="two-half-hitches"></link-card>

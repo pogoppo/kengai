@@ -1,7 +1,7 @@
 ---
 title: 'プルージック・ノット (Prusik Knot)'
 description: '結び目が滑らない結びです。'
-tags: ['キャンプ', '登山']
+tags: ['キャンプ', '登山', 'プルージックコード']
 thumbnail: '/images/articles/rope-work/prusik-knot/final.webp'
 published: true
 ---
@@ -58,3 +58,5 @@ published: true
 ## 完成形
 
 ![プルージック・ノットの完成形](/images/articles/rope-work/prusik-knot/final.webp)
+
+固定した位置は結び目を滑らせることで調整できます。
