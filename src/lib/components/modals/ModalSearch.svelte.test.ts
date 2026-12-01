@@ -5,17 +5,10 @@ import ModalSearch from './ModalSearch.svelte';
 import { modalState } from '#lib/stores/modal.svelte.js';
 import { goto } from '$app/navigation';
 import { createSearchURL } from '#lib/utils/search.js';
+import { m } from '#lib/paraglide/messages.js';
 
 vi.mock('$app/navigation', () => ({
 	goto: vi.fn()
-}));
-
-vi.mock('#lib/paraglide/messages.js', () => ({
-	m: {
-		'component.modal.search.description': () => 'サイト内を検索します',
-		'search.placeholder': () => 'キーワードを入力',
-		'component.search-bar.button.aria-label': () => '検索'
-	}
 }));
 
 vi.mock('#lib/utils/search.js', () => ({
@@ -36,7 +29,7 @@ describe('ModalSearch', () => {
 	test('正しくレンダリングされること', async () => {
 		await render(ModalSearch);
 		// 検索バーが表示されているか
-		const input = page.getByPlaceholder('キーワードを入力');
+		const input = page.getByPlaceholder(m['search.placeholder']());
 		await expect.element(input).toBeInTheDocument();
 	});
 
@@ -49,7 +42,7 @@ describe('ModalSearch', () => {
 
 		await render(ModalSearch);
 
-		const input = page.getByPlaceholder('キーワードを入力');
+		const input = page.getByPlaceholder(m['search.placeholder']());
 		await input.fill('test');
 		await userEvent.keyboard('{Enter}');
 
@@ -71,7 +64,7 @@ describe('ModalSearch', () => {
 
 		await render(ModalSearch);
 
-		const input = page.getByPlaceholder('キーワードを入力');
+		const input = page.getByPlaceholder(m['search.placeholder']());
 		await input.fill('   ');
 		await userEvent.keyboard('{Enter}');
 

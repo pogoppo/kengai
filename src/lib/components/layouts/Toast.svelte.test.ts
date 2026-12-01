@@ -4,12 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import Toast from './Toast.svelte';
 import { toastState } from '#lib/stores/toast.svelte.js';
-
-vi.mock('#lib/paraglide/messages.js', () => ({
-	m: {
-		'component.toast.close': () => '閉じる'
-	}
-}));
+import { m } from '#lib/paraglide/messages.js';
 
 describe('Toast', () => {
 	beforeEach(() => {
@@ -37,7 +32,7 @@ describe('Toast', () => {
 		await render(Toast);
 
 		toastState.show('保存しました');
-		const closeButton = page.getByRole('button', { name: '閉じる' });
+		const closeButton = page.getByRole('button', { name: m['component.toast.close']() });
 		await expect.element(closeButton).toBeInTheDocument();
 
 		await closeButton.click();

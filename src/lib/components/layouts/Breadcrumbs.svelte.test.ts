@@ -2,13 +2,7 @@ import { describe, test, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import Breadcrumbs from './Breadcrumbs.svelte';
-
-vi.mock('#lib/paraglide/messages.js', () => ({
-	m: {
-		'app.name': () => 'AppName',
-		'component.breadcrumbs.aria-label': () => 'Breadcrumbs Label'
-	}
-}));
+import { m } from '#lib/paraglide/messages.js';
 
 // ブラウザモードでは `$app/env/public` の開発用ランタイムが初期化されないため
 vi.mock('$app/env/public', () => ({
@@ -21,10 +15,10 @@ describe('Breadcrumbs', () => {
 			items: [{ label: 'Category', href: 'category/_mock' }, { label: 'Current Page' }]
 		});
 
-		const nav = page.getByRole('navigation', { name: 'Breadcrumbs Label' });
+		const nav = page.getByRole('navigation', { name: m['component.breadcrumbs.aria-label']() });
 		await expect.element(nav).toBeInTheDocument();
 
-		const homeLink = page.getByRole('link', { name: 'AppName' });
+		const homeLink = page.getByRole('link', { name: m['app.name']() });
 		await expect.element(homeLink).toBeInTheDocument();
 		await expect.element(homeLink).toHaveAttribute('href', '/');
 
@@ -42,7 +36,7 @@ describe('Breadcrumbs', () => {
 	test('区切りアイコンが表示される', async () => {
 		await render(Breadcrumbs, { items: [{ label: 'Current Page' }] });
 
-		const nav = page.getByRole('navigation', { name: 'Breadcrumbs Label' });
+		const nav = page.getByRole('navigation', { name: m['component.breadcrumbs.aria-label']() });
 		await expect.element(nav).toBeInTheDocument();
 
 		const svg = nav.element().querySelector('svg');
