@@ -1,13 +1,8 @@
-import { describe, test, expect, vi } from 'vitest';
+import { describe, test, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import Modal from './Modal.svelte';
-
-vi.mock('#lib/paraglide/messages.js', () => ({
-	m: {
-		'component.modal.close': () => '閉じる'
-	}
-}));
+import { m } from '#lib/paraglide/messages.js';
 
 describe('Modal', () => {
 	test('デフォルトではダイアログは表示されない', async () => {
@@ -21,7 +16,7 @@ describe('Modal', () => {
 	test('openプロパティがtrueの場合、ダイアログが表示される', async () => {
 		await render(Modal, { open: true });
 
-		const closeButton = page.getByRole('button', { name: '閉じる' });
+		const closeButton = page.getByRole('button', { name: m['component.modal.close']() });
 		await expect.element(closeButton).toBeInTheDocument();
 		await expect.element(closeButton).toBeVisible();
 
@@ -32,7 +27,7 @@ describe('Modal', () => {
 	test('閉じるボタンをクリックするとダイアログが閉じる', async () => {
 		await render(Modal, { open: true });
 
-		const closeButton = page.getByRole('button', { name: '閉じる' });
+		const closeButton = page.getByRole('button', { name: m['component.modal.close']() });
 		await closeButton.click();
 
 		// 閉じたことを確認

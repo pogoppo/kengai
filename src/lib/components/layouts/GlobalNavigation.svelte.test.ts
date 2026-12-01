@@ -3,20 +3,7 @@ import { render } from 'vitest-browser-svelte';
 import { page as user } from 'vitest/browser';
 import GlobalNavigation from './GlobalNavigation.svelte';
 import { toastState } from '#lib/stores/toast.svelte.js';
-
-vi.mock('#lib/paraglide/messages.js', () => ({
-	m: {
-		'component.global-navigation.aria-label': () => 'グローバルナビゲーション',
-		'component.main-navigation.home.label': () => 'ホーム',
-		'component.main-navigation.favorite.label': () => 'お気に入り',
-		'component.main-navigation.faq.label': () => 'よくある質問',
-		'component.sub-navigation.search.label': () => '検索',
-		'component.sub-navigation.back-to-top.label': () => 'トップへ戻る',
-		'component.sub-navigation.add-favorite.label': () => 'お気に入り追加',
-		'favorite.toast.added': () => 'お気に入りに追加しました',
-		'favorite.toast.removed': () => 'お気に入りから削除しました'
-	}
-}));
+import { m } from '#lib/paraglide/messages.js';
 
 const mocks = vi.hoisted(() => ({
 	pathname: '/',
@@ -53,19 +40,23 @@ describe('GlobalNavigation', () => {
 		mocks.pathname = '/favorite';
 		await render(GlobalNavigation);
 
-		const nav = user.getByRole('navigation', { name: 'グローバルナビゲーション' });
+		const nav = user.getByRole('navigation', {
+			name: m['component.global-navigation.aria-label']()
+		});
 		await expect.element(nav).toBeInTheDocument();
 
-		const homeLink = user.getByRole('link', { name: 'ホーム' });
+		const homeLink = user.getByRole('link', { name: m['component.main-navigation.home.label']() });
 		await expect.element(homeLink).toBeInTheDocument();
 		await expect.element(homeLink).toHaveAttribute('href', '/');
 
-		const favLink = user.getByRole('link', { name: 'お気に入り' });
+		const favLink = user.getByRole('link', {
+			name: m['component.main-navigation.favorite.label']()
+		});
 		await expect.element(favLink).toBeInTheDocument();
 		await expect.element(favLink).toHaveAttribute('href', '/favorite');
 		await expect.element(favLink).toHaveAttribute('data-active', 'true');
 
-		const faqLink = user.getByRole('link', { name: 'よくある質問' });
+		const faqLink = user.getByRole('link', { name: m['component.main-navigation.faq.label']() });
 		await expect.element(faqLink).toBeInTheDocument();
 		await expect.element(faqLink).toHaveAttribute('href', '/faq');
 	});
@@ -74,26 +65,38 @@ describe('GlobalNavigation', () => {
 		mocks.pathname = '/category/_mock'; // 記事ページ以外
 		await render(GlobalNavigation);
 
-		const searchBtn = user.getByRole('button', { name: '検索' });
+		const searchBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.search.label']()
+		});
 		await expect.element(searchBtn).toBeInTheDocument();
 
-		const backToTopBtn = user.getByRole('button', { name: 'トップへ戻る' });
+		const backToTopBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.back-to-top.label']()
+		});
 		await expect.element(backToTopBtn).toBeInTheDocument();
 
-		const addFavBtn = user.getByRole('button', { name: 'お気に入り追加' });
+		const addFavBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.add-favorite.label']()
+		});
 		await expect.element(addFavBtn).not.toBeInTheDocument();
 	});
 
 	test('`isArticlePage = true`ではサブナビゲーションに「お気に入り追加」が表示される', async () => {
 		await render(GlobalNavigation, { isArticlePage: true });
 
-		const addFavBtn = user.getByRole('button', { name: 'お気に入り追加' });
+		const addFavBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.add-favorite.label']()
+		});
 		await expect.element(addFavBtn).toBeInTheDocument();
 
-		const searchBtn = user.getByRole('button', { name: '検索' });
+		const searchBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.search.label']()
+		});
 		await expect.element(searchBtn).toBeInTheDocument();
 
-		const backToTopBtn = user.getByRole('button', { name: 'トップへ戻る' });
+		const backToTopBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.back-to-top.label']()
+		});
 		await expect.element(backToTopBtn).toBeInTheDocument();
 	});
 
@@ -101,7 +104,9 @@ describe('GlobalNavigation', () => {
 		mocks.pathname = '/article/_mock/example';
 		await render(GlobalNavigation, { isArticlePage: true });
 
-		const addFavBtn = user.getByRole('button', { name: 'お気に入り追加' });
+		const addFavBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.add-favorite.label']()
+		});
 		await addFavBtn.click({ force: true });
 
 		expect(mocks.favoriteToggle).toHaveBeenCalledTimes(1);
@@ -115,11 +120,13 @@ describe('GlobalNavigation', () => {
 		// クリック後は登録済みになる想定
 		mocks.favoriteCheck.mockReturnValue(true);
 
-		const addFavBtn = user.getByRole('button', { name: 'お気に入り追加' });
+		const addFavBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.add-favorite.label']()
+		});
 		await addFavBtn.click({ force: true });
 
 		expect(toastState.toasts).toHaveLength(1);
-		expect(toastState.toasts[0].message).toBe('お気に入りに追加しました');
+		expect(toastState.toasts[0].message).toBe(m['favorite.toast.added']());
 	});
 
 	test('お気に入りから削除するとToastが表示される', async () => {
@@ -130,11 +137,13 @@ describe('GlobalNavigation', () => {
 		// クリック後は未登録になる想定
 		mocks.favoriteCheck.mockReturnValue(false);
 
-		const addFavBtn = user.getByRole('button', { name: 'お気に入り追加' });
+		const addFavBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.add-favorite.label']()
+		});
 		await addFavBtn.click({ force: true });
 
 		expect(toastState.toasts).toHaveLength(1);
-		expect(toastState.toasts[0].message).toBe('お気に入りから削除しました');
+		expect(toastState.toasts[0].message).toBe(m['favorite.toast.removed']());
 	});
 
 	test('お気に入りに登録済みの記事ではボタンがハイライト表示される', async () => {
@@ -143,7 +152,9 @@ describe('GlobalNavigation', () => {
 
 		await render(GlobalNavigation, { isArticlePage: true });
 
-		const addFavBtn = user.getByRole('button', { name: 'お気に入り追加' });
+		const addFavBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.add-favorite.label']()
+		});
 		await expect.element(addFavBtn).toBeInTheDocument();
 		await expect.element(addFavBtn).toHaveAttribute('data-highlight', 'true');
 	});
@@ -154,7 +165,9 @@ describe('GlobalNavigation', () => {
 
 		await render(GlobalNavigation, { isArticlePage: true });
 
-		const addFavBtn = user.getByRole('button', { name: 'お気に入り追加' });
+		const addFavBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.add-favorite.label']()
+		});
 		await expect.element(addFavBtn).toBeInTheDocument();
 		await expect.element(addFavBtn).toHaveAttribute('data-highlight', 'false');
 	});
