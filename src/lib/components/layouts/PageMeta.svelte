@@ -82,6 +82,6 @@
 	<meta name="twitter:image" content={imageUrl} />
 
 	{#if jsonLdContent}
-		<svelte:element this={'script'} type="application/ld+json">{jsonLdContent}</svelte:element>
+		<svelte:element this={"script"} type="application/ld+json">{jsonLdContent}</svelte:element>
 	{/if}
 </svelte:head>
