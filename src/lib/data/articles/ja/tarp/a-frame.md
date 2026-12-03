@@ -2,11 +2,11 @@
 title: 'Aフレーム (A-Frame)'
 description: 'ポールが不要な張り方です。'
 tags: ['タープ泊', 'フルクローズ', 'ポール不要']
-thumbnail: '/images/articles/tarp/a-frame/thumbnail.webp'
+thumbnail: '/images/articles/tarp/a-frame/final.webp'
 published: true
 ---
 
-![Aフレームのイメージ](/images/articles/tarp/a-frame/thumbnail.webp)
+![Aフレームのイメージ](/images/articles/tarp/a-frame/final.webp)
 
 2本の木の間にリッジライン（背骨となるロープ）を張り、タープを掛けて設営します。  
 ポールが不要なうえ、構造がシンプルで設営しやすいのが特徴です。  

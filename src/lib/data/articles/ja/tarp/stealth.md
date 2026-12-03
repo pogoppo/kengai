@@ -2,11 +2,11 @@
 title: 'ステルス張り (Stealth)'
 description: '高さが低いため風雨に強く、気密性も高いため保温性に優れています。'
 tags: ['タープ泊', 'フルクローズ', 'ポール数:1本']
-thumbnail: '/images/articles/tarp/stealth/thumbnail.webp'
+thumbnail: '/images/articles/tarp/stealth/final-side.webp'
 published: true
 ---
 
-![ステルス張りのイメージ](/images/articles/tarp/stealth/thumbnail.webp)
+![ステルス張りのイメージ](/images/articles/tarp/stealth/final-side.webp)
 
 ポール1本で設営できるワンポールテントのような張り方です。  
 重心が低いため風雨に強く、入口を閉じる事もできるため、保温性やプライバシーにも優れています。  
