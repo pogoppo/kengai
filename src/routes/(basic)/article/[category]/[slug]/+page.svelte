@@ -42,9 +42,9 @@
 	<article class="article">
 		<header class="article-header">
 			<div class="article-category">
-				<a href={resolve(`category/${data.articleSummary.category}`)}
-					>{categoryLabel(data.articleSummary.category)}</a
-				>
+				<a href={resolve(`category/${data.articleSummary.category}`)}>
+					{categoryLabel(data.articleSummary.category)}
+				</a>
 			</div>
 			<h1 class="article-title">{data.articleSummary.title}</h1>
 			<p class="article-description">{data.articleSummary.description}</p>

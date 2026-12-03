@@ -31,7 +31,7 @@
 </script>
 
 <svelte:head>
-	<svelte:element this={"script"} type="application/ld+json">{jsonLdContent}</svelte:element>
+	<svelte:element this={'script'} type="application/ld+json">{jsonLdContent}</svelte:element>
 </svelte:head>
 
 <nav aria-label={m['component.breadcrumbs.aria-label']()}>
