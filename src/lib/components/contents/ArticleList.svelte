@@ -47,9 +47,9 @@
 		{#each articles as article (toArticleKey(article))}
 			<li>
 				<article>
-					<a class="article-item" href={resolve(`article/${article.category}/${article.slug}`)}
-						>{@render articleInfo(article)}</a
-					>
+					<a class="article-item" href={resolve(`article/${article.category}/${article.slug}`)}>
+						{@render articleInfo(article)}
+					</a>
 				</article>
 			</li>
 		{/each}
