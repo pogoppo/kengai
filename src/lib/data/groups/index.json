@@ -24,22 +24,19 @@
 				"category": "rope-work",
 				"articles": [
 					{
-						"slug": "half-hitch"
+						"slug": "square-knot"
 					},
 					{
 						"slug": "figure-eight"
 					},
 					{
-						"slug": "square-knot"
-					},
-					{
-						"slug": "bowline-knot"
-					},
-					{
 						"slug": "clove-hitch"
 					},
 					{
-						"slug": "two-half-hitches"
+						"slug": "slip-knot"
+					},
+					{
+						"slug": "bowline-knot"
 					},
 					{
 						"slug": "taut-line-hitch"

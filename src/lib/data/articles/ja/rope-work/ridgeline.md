@@ -2,7 +2,6 @@
 title: 'リッジラインの張り方'
 description: '木の間などの2点の間にロープを張る方法です。'
 tags: ['キャンプ', 'タープ泊']
-thumbnail: '/images/articles/rope-work/ridgeline/final.webp'
 published: true
 ---
 
