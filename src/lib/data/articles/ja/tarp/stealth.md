@@ -58,7 +58,7 @@ published: true
   <img src="/images/articles/tarp/stealth/step3.webp" alt="ステルス張りの手順3">
   <figcaption>
 		タープの中に潜り込み、内側からC4の位置にポールを立てます。
-		<br/>ポールの先端はポールエンドロックで保護してください。
+		<br/><strong>ポールの先端はポールエンドロックで保護してください。</strong>
 	</figcaption>
 </figure>
 
@@ -66,7 +66,7 @@ published: true
   <img src="/images/articles/tarp/stealth/step4.webp" alt="ステルス張りの手順4">
   <img src="/images/articles/tarp/stealth/final-upper.webp" alt="ステルス張りを上から見た図">
   <figcaption>
-		C5からガイロープを前方に伸ばし、1mほど離れた位置にペグダウンします。
+		C5からガイロープを前方に伸ばしペグダウンします。
 		<br/>B5・D5からもガイロープを後方に引き、それぞれA2・E2のペグに掛けて張りを出したら完成です。
 	</figcaption>
 </figure>
@@ -75,7 +75,14 @@ published: true
 
 ![ステルス張りの完成形](/images/articles/tarp/stealth/final-side.webp)
 
-就寝時は、B5・D5のガイロープを外してカラビナで留め、C5のガイロープを後方のペグに掛け直すと入口をほぼクローズできます。
+### 入口のクローズ方法
+
+<figure>
+  <img src="/images/articles/tarp/stealth/final-closed.webp" alt="ステルス張りの入口クローズ">
+  <figcaption>
+		就寝時は、B5・D5のガイロープを外してカラビナで留め、C5のガイロープを後方のペグに掛け直すと入口をほぼクローズできます。
+	</figcaption>
+</figure>
 
 ## おすすめのロープワーク
 

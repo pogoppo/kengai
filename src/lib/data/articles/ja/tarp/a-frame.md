@@ -8,9 +8,18 @@ published: true
 
 ![Aフレームのイメージ](/images/articles/tarp/a-frame/final.webp)
 
-2本の木の間にリッジライン（背骨となるロープ）を張り、タープを掛けて設営します。  
+2本の木の間にリッジラインを張り、タープを掛けて設営します。  
 ポールが不要なうえ、構造がシンプルで設営しやすいのが特徴です。  
 低く張れるため風雨にも強い一方、前後が開いているため風向きには注意が必要です。
+
+### リッジラインとは
+
+リッジラインとは木やポールなどの2点の間にピンと張ったロープのことです。  
+今回はタープをリッジラインに吊るして設営します。
+
+リッジラインの張り方は下記を参照してください。
+
+<link-card category="rope-work" slug="ridgeline"></link-card>
 
 ## 必要なもの
 
@@ -36,6 +45,8 @@ published: true
   <img src="/images/articles/tarp/a-frame/base.webp" alt="Aフレームの準備">
   <figcaption>
 		タープの幅より少し間隔の広い2本の木の間にタープを広げます。各ループは図のように呼ぶものとします。
+		<br/><strong>A3・C3・E3の真上にリッジラインを張れるよう、中央に設置してください。</strong>
+		<br/>※高さが分かっている場合は先にリッジラインを張ってもかまいません。
 	</figcaption>
 </figure>
 
@@ -56,20 +67,20 @@ published: true
 <figure>
   <img src="/images/articles/tarp/a-frame/step3.webp" alt="Aフレームの手順3" data-aspect-ratio="2/1">
   <figcaption>
-		A3・C3・E3の真上に来るように、木の間にリッジラインを張ります。説明のため、図では少しずらしています。
-		<br/>後ほどタープを吊るすため、タープの高さを確認し、少し高めに張ります。
+		木の間にリッジラインを張ります。説明のため、図では中央から少しずらしています。
+		<br/>後ほどタープを吊るすため、タープの頂点(C3)を伸ばして高さを確認し、少し高めに張ります。
 	</figcaption>
 </figure>
 
-リッジラインの張り方は[リッジラインの張り方](/article/rope-work/ridgeline)を参照してください。
+リッジラインの張り方は下記を参照してください。
 
 <link-card category="rope-work" slug="ridgeline"></link-card>
 
 <figure>
   <img src="/images/articles/tarp/a-frame/step4.webp" alt="Aフレームの手順4" data-aspect-ratio="2/1">
   <figcaption>
-		A3・C3・E3のループの位置の<strong>リッジラインに対して</strong>プルージックコードを<a href="/article/rope-work/prusik-knot">プルージック・ノット</a>で結び、ループとカラビナで接続します。
-		<br/>最後にC1・C5をペグダウンし、プルージックコードの位置を調整して張りを出したら完成です。
+		A3・C3・E3の位置の<strong>リッジラインに対して</strong>プルージックコードを<a href="/article/rope-work/prusik-knot">プルージック・ノット</a>で結び、ループにカラビナで接続します。
+		<br/>最後にC1・C5をペグダウンし、プルージックの位置を調整して張りを出したら完成です。
 	</figcaption>
 </figure>
 
@@ -81,6 +92,32 @@ published: true
 ## 完成形
 
 ![Aフレームの完成形](/images/articles/tarp/a-frame/final.webp)
+
+## 様々なアレンジ
+
+リッジラインに被せて浮かせる事で高さを確保したり、リッジラインの代わりにポールを使って設営するなど、様々なアレンジが可能です。
+
+### リッジラインに被せて浮かせる
+
+ハンモックと組み合わせる際に良く使われます。
+
+<figure>
+  <img src="/images/articles/tarp/a-frame/final2.webp" alt="Aフレームの完成形2">
+  <figcaption>
+		浮かせる場合は追加でガイロープが6本必要です。
+		<br/>また、リッジラインに被せる場合もA3・E3にプルージックを結んでおくと安定します。
+	</figcaption>
+</figure>
+
+### ポールを使う
+
+<figure>
+  <img src="/images/articles/tarp/a-frame/final3.webp" alt="Aフレームの完成形3">
+  <figcaption>
+		ポールを使う場合はA3・E3に立てます。
+		<br/>追加でポールが2本とガイロープが2本必要です。
+	</figcaption>
+</figure>
 
 ## おすすめのロープワーク
 
