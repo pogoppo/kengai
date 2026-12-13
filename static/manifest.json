@@ -33,21 +33,5 @@
       "type": "image/webp",
       "purpose": "maskable"
     }
-  ],
-  "screenshots": [
-    {
-      "src": "/images/app/screenshot-wide.webp",
-      "sizes": "1280x720",
-      "type": "image/webp",
-      "form_factor": "wide",
-      "label": "ホーム画面"
-    },
-    {
-      "src": "/images/app/screenshot-mobile.webp",
-      "sizes": "540x720",
-      "type": "image/webp",
-      "form_factor": "narrow",
-      "label": "モバイル画面"
-    }
   ]
 }
