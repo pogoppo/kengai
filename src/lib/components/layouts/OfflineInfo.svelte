@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faCheck, faExclamationTriangle, faGear } from '@fortawesome/free-solid-svg-icons';
 	import { m } from '#lib/paraglide/messages.js';
 	import { register, REGISTRATION_FILE } from '#lib/utils/offline.js';
@@ -94,7 +94,7 @@
 		{:else if isOnline === false}
 			<p class="offline-info-message" data-state="not-installed">
 				<message-icon>
-					<FontAwesomeIcon icon={faExclamationTriangle} />
+					<Icon icon={faExclamationTriangle} />
 				</message-icon>
 				{m['component.offline-info.not-installed']()}
 			</p>
@@ -102,7 +102,7 @@
 	{:else if swState === 'installing'}
 		<p class="offline-info-message" data-state="installing">
 			<message-icon>
-				<FontAwesomeIcon icon={faGear} />
+				<Icon icon={faGear} />
 			</message-icon>
 			{m['component.offline-info.installing']()}
 		</p>
@@ -114,14 +114,14 @@
 		{#if isOnline === true}
 			<p class="offline-info-message" data-state="installed">
 				<message-icon>
-					<FontAwesomeIcon icon={faCheck} />
+					<Icon icon={faCheck} />
 				</message-icon>
 				{m['component.offline-info.installed']()}
 			</p>
 		{:else if isOnline === false}
 			<p class="offline-info-message" data-state="offline">
 				<message-icon>
-					<FontAwesomeIcon icon={faCheck} />
+					<Icon icon={faCheck} />
 				</message-icon>
 				{m['component.offline-info.offline']()}
 			</p>

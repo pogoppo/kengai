@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { m } from '#lib/paraglide/messages.js';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faCircleChevronRight } from '@fortawesome/free-solid-svg-icons';
 	import GlobalHeader from '#lib/components/layouts/GlobalHeader.svelte';
 	import PageMeta from '#lib/components/layouts/PageMeta.svelte';
@@ -26,7 +26,7 @@
 	<p class="error-description">{m['error.page.description']()}</p>
 	<p class="error-back-to-home">
 		<a href={resolve('')}>
-			{m['common.back-to-home']()}<FontAwesomeIcon icon={faCircleChevronRight} />
+			{m['common.back-to-home']()}<Icon icon={faCircleChevronRight} />
 		</a>
 	</p>
 </main>

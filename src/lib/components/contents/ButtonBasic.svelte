@@ -1,13 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import type { IconProp } from '@fortawesome/fontawesome-svg-core';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
+	import Icon from '#lib/components/contents/Icon.svelte';
 
 	interface ButtonBasicProps {
 		children: Snippet;
 		as?: 'button' | 'a';
 		variant?: 'primary' | 'accent' | 'danger';
-		icon?: IconProp;
+		icon?: IconDefinition;
 		rounded?: boolean;
 		[key: string]: unknown;
 	}
@@ -37,7 +37,7 @@
 	{...restProps}
 >
 	{#if icon}
-		<FontAwesomeIcon {icon} />
+		<Icon {icon} />
 	{/if}
 	{@render children()}
 </svelte:element>

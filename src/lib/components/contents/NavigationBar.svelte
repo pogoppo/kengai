@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import type { Path } from '$app/types';
-	import type { IconProp } from '@fortawesome/fontawesome-svg-core';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
+	import Icon from '#lib/components/contents/Icon.svelte';
 
 	interface NavigationBarProps {
-		items: { href: Path; label: string; icon: IconProp; active: boolean }[];
+		items: { href: Path; label: string; icon: IconDefinition; active: boolean }[];
 	}
 	let { items }: NavigationBarProps = $props();
 </script>
@@ -15,7 +15,7 @@
 		<li>
 			<a href={resolve(item.href)} data-active={item.active}>
 				<nav-icon>
-					<FontAwesomeIcon icon={item.icon} />
+					<Icon icon={item.icon} />
 				</nav-icon>
 				{item.label}
 			</a>

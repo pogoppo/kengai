@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 	import { m } from '#lib/paraglide/messages.js';
 
@@ -42,7 +42,7 @@
 		onclick={handleSearch}
 		aria-label={m['component.search-bar.button.aria-label']()}
 	>
-		<FontAwesomeIcon icon={faMagnifyingGlass} />
+		<Icon icon={faMagnifyingGlass} />
 	</button>
 </search-bar>
 

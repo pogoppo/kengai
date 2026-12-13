@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
-	import type { IconProp } from '@fortawesome/fontawesome-svg-core';
+	import Icon from '#lib/components/contents/Icon.svelte';
+	import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 	interface SectionBasicHeadingProps {
 		level: 1 | 2 | 3 | 4 | 5 | 6;
-		icon?: IconProp;
+		icon?: IconDefinition;
 		children: Snippet;
 	}
 	let { level, icon, children }: SectionBasicHeadingProps = $props();
@@ -13,7 +13,7 @@
 <svelte:element this={`h${level}`} class="section-basic-heading">
 	{#if icon}
 		<heading-icon>
-			<FontAwesomeIcon {icon} />
+			<Icon {icon} />
 		</heading-icon>
 	{/if}
 	{@render children()}

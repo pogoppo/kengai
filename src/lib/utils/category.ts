@@ -1,4 +1,4 @@
-import type { IconProp } from '@fortawesome/fontawesome-svg-core';
+import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 import {
 	faRibbon,
 	faCampground,
@@ -8,7 +8,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { unsafeMessages } from './i18n';
 
-const CATEGORY_ICONS: Record<string, IconProp> = {
+const CATEGORY_ICONS: Record<string, IconDefinition> = {
 	_mock: faGear,
 	tarp: faCampground,
 	tent: faTent,
@@ -16,7 +16,7 @@ const CATEGORY_ICONS: Record<string, IconProp> = {
 	'moto-trouble': faMotorcycle
 };
 
-export function categoryIcon(slug: string): IconProp {
+export function categoryIcon(slug: string): IconDefinition {
 	return CATEGORY_ICONS[slug] || null;
 }
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { faPlusSquare, faMinusSquare } from '@fortawesome/free-solid-svg-icons';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	interface AccordionItem {
 		id: string;
 		summary: string;
@@ -18,10 +18,10 @@
 			<details id={item.id} class="accordion-item">
 				<summary class="item-summary">
 					<expand-icon aria-hidden="true">
-						<FontAwesomeIcon icon={faPlusSquare} />
+						<Icon icon={faPlusSquare} />
 					</expand-icon>
 					<collapse-icon aria-hidden="true">
-						<FontAwesomeIcon icon={faMinusSquare} />
+						<Icon icon={faMinusSquare} />
 					</collapse-icon>
 					{item.summary}
 				</summary>

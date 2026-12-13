@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { IconProp } from '@fortawesome/fontawesome-svg-core';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { createHeadroomScroll } from '#lib/utils/navigation.js';
 
 	interface FloatNavigationProps {
-		items: { action: () => void; label: string; icon: IconProp; highlight?: boolean }[];
+		items: { action: () => void; label: string; icon: IconDefinition; highlight?: boolean }[];
 	}
 	let { items }: FloatNavigationProps = $props();
 	let floatNavigationElement: HTMLUListElement;
@@ -21,7 +21,7 @@
 	{#each items as item, index (index)}
 		<li>
 			<button onclick={item.action} aria-label={item.label} data-highlight={!!item.highlight}>
-				<FontAwesomeIcon icon={item.icon} />
+				<Icon icon={item.icon} />
 			</button>
 		</li>
 	{/each}

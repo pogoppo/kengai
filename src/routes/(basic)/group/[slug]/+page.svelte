@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faCircleChevronRight } from '@fortawesome/free-solid-svg-icons';
 	import { m } from '#lib/paraglide/messages.js';
 	import { categoryLabel, categoryIcon } from '#lib/utils/category.js';
@@ -50,7 +50,7 @@
 
 				<a href={resolve(`category/${section.category}`)} class="group-section-more">
 					{m['group.section.more']()}
-					<FontAwesomeIcon icon={faCircleChevronRight} />
+					<Icon icon={faCircleChevronRight} />
 				</a>
 			</header>
 			<ArticleList articles={section.articles} />

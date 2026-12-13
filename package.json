@@ -31,7 +31,9 @@
 		"eslint-plugin-svelte": "^3.24.1",
 		"globals": "^16.5.0",
 		"gray-matter": "^4.0.3",
+		"image-size": "^2.3.0",
 		"marked": "^17.0.1",
+		"node-html-parser": "^9.0.17",
 		"playwright": "^1.57.0",
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.2.0",
@@ -45,9 +47,7 @@
 		"vitest-browser-svelte": "^3.1.0"
 	},
 	"dependencies": {
-		"@fortawesome/fontawesome-svg-core": "^7.3.1",
 		"@fortawesome/free-solid-svg-icons": "^7.3.1",
-		"@fortawesome/svelte-fontawesome": "^0.2.4",
 		"fuse.js": "^7.5.0",
 		"kiso.css": "^1.2.4"
 	},

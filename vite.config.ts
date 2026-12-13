@@ -9,7 +9,7 @@ import { articleIndexPlugin } from './vite/plugins/article-index.ts';
 
 export default defineConfig({
 	optimizeDeps: {
-		include: ['@fortawesome/svelte-fontawesome', '@fortawesome/free-solid-svg-icons', 'fuse.js']
+		include: ['@fortawesome/free-solid-svg-icons', 'fuse.js']
 	},
 	plugins: [
 		articleIndexPlugin(),

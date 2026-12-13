@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import type { Path } from '$app/types';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
-	import type { IconProp } from '@fortawesome/fontawesome-svg-core';
+	import Icon from '#lib/components/contents/Icon.svelte';
+	import type { IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
 	interface ChipProps {
 		href: Path;
 		label: string;
-		icon?: IconProp;
+		icon?: IconDefinition;
 	}
 
 	let { href, label, icon }: ChipProps = $props();
@@ -15,7 +15,7 @@
 
 <a class="chip" href={resolve(href)}>
 	{#if icon}
-		<chip-icon><FontAwesomeIcon {icon} /></chip-icon>
+		<chip-icon><Icon {icon} /></chip-icon>
 	{/if}
 	<span class="label">{label}</span>
 </a>

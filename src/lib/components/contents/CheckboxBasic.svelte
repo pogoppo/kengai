@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faCheck } from '@fortawesome/free-solid-svg-icons';
 
 	let {
@@ -46,7 +46,7 @@
 	/>
 	<checkbox-visual role="presentation" aria-hidden="true" data-checked={checked}>
 		<check-icon>
-			<FontAwesomeIcon icon={faCheck} />
+			<Icon icon={faCheck} />
 		</check-icon>
 	</checkbox-visual>
 </label>

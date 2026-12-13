@@ -50,7 +50,7 @@ const style = `
 		display: block;
 		font-size: 0.8rem;
 		> tag-text {
-			opacity: 0.5;
+			opacity: 0.65;
 		}
 	}
 `;

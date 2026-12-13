@@ -4,7 +4,7 @@
 	import type { Path } from '$app/types';
 	import { m } from '#lib/paraglide/messages.js';
 	import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { breadcrumbSchema } from '#lib/utils/structured-data.js';
 	import { serializeJsonLd } from '#lib/utils/json-ld.js';
 
@@ -40,7 +40,7 @@
 			<li>
 				{#if index > 0}
 					<separator-icon>
-						<FontAwesomeIcon icon={faChevronRight} />
+						<Icon icon={faChevronRight} />
 					</separator-icon>
 				{/if}
 				{#if item.href !== undefined}

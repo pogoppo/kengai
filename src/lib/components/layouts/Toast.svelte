@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { scale } from 'svelte/transition';
 	import { cubicInOut } from 'svelte/easing';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faXmark } from '@fortawesome/free-solid-svg-icons';
 	import { m } from '#lib/paraglide/messages.js';
 	import { toastState } from '#lib/stores/toast.svelte.js';
@@ -16,7 +16,7 @@
 				onclick={() => toastState.dismiss(toast.id)}
 				aria-label={m['component.toast.close']()}
 			>
-				<FontAwesomeIcon icon={faXmark} />
+				<Icon icon={faXmark} />
 			</button>
 		</toast-item>
 	{/each}

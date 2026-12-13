@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
+	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faXmark } from '@fortawesome/free-solid-svg-icons';
 	import { m } from '#lib/paraglide/messages.js';
 
@@ -19,7 +19,7 @@
 	{@render children?.()}
 	<button class="modal-close" onclick={() => (open = false)}>
 		<close-icon>
-			<FontAwesomeIcon icon={faXmark} />
+			<Icon icon={faXmark} />
 		</close-icon>
 		{m['component.modal.close']()}
 	</button>

@@ -4,6 +4,7 @@ import { marked } from 'marked';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
 import type { ArticleSummary } from '#lib/types/article.js';
+import { enhanceArticleImages } from './article-images.server';
 
 export class ArticleServiceError extends Error {
 	constructor(
@@ -42,9 +43,12 @@ export const getArticle = async (
 		// markedでMarkdownをHTMLに変換
 		const htmlContent = await marked(content);
 
+		// 記事内の画像に寸法・読み込み優先度などの属性を付与
+		const enhancedContent = await enhanceArticleImages(htmlContent);
+
 		return {
 			articleSummary,
-			content: htmlContent
+			content: enhancedContent
 		};
 	} catch (err) {
 		console.error('Failed to load article content:', err);

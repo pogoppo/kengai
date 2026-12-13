@@ -4,7 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { m } from '#lib/paraglide/messages.js';
-	import { articleRepository } from '#lib/repositories/article.js';
+	import { articleSearch } from '#lib/repositories/article-search.js';
 	import { createSearchURL } from '#lib/utils/search.js';
 	import Breadcrumbs from '#lib/components/layouts/Breadcrumbs.svelte';
 	import SectionBasic from '#lib/components/layouts/SectionBasic.svelte';
@@ -21,7 +21,7 @@
 	});
 
 	let query = $derived(mounted ? (page.url.searchParams.get('q') ?? '').trim() : '');
-	let results = $derived(query ? articleRepository.filter({ query }) : []);
+	let results = $derived(query ? articleSearch.filter({ query }) : []);
 
 	function handleSearch(query: string) {
 		const url = createSearchURL(query);
