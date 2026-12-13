@@ -33,7 +33,7 @@
 		"gray-matter": "^4.0.3",
 		"image-size": "^2.3.0",
 		"marked": "^17.0.1",
-		"node-html-parser": "^9.0.17",
+		"node-html-parser": "^9.0.21",
 		"playwright": "^1.57.0",
 		"prettier": "^3.10.1",
 		"prettier-plugin-svelte": "^4.2.0",
