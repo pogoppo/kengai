@@ -32,7 +32,7 @@
 <header class="global-header">
 	<svelte:element this={isHome ? 'h1' : 'div'} class="header-logo">
 		<a href={resolve('')}>
-			<img src={logo} alt={m['app.name']()} />
+			<img src={logo} alt={m['app.name']()} width="794" height="128" />
 		</a>
 	</svelte:element>
 	<Popover open={isGuideOpen} message={m['component.offline-info.guide']()}>

@@ -35,7 +35,13 @@
 <main class="group">
 	<header class="group-header">
 		<picture class="group-image">
-			<img src={data.groupData.image} alt={data.groupData.label} />
+			<img
+				src={data.groupData.image}
+				alt={data.groupData.label}
+				width="1000"
+				height="600"
+				fetchpriority="high"
+			/>
 		</picture>
 		<h1 class="group-label">{data.groupData.label}</h1>
 		<p class="group-description">{data.groupData.description}</p>

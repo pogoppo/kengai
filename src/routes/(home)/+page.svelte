@@ -35,7 +35,7 @@
 			{m['home.concept']()}
 		</h2>
 		<picture>
-			<img class="concept-image" src={mogFrontBasic} alt="" />
+			<img class="concept-image" src={mogFrontBasic} alt="" width="120" height="130" />
 		</picture>
 	</section>
 
@@ -94,6 +94,7 @@
 	}
 	.concept-image {
 		aspect-ratio: 60 / 65;
+		width: auto;
 		height: 65px;
 	}
 	.features {

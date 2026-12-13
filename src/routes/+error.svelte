@@ -20,7 +20,7 @@
 			<span>Not Found</span>
 		</h1>
 		<picture class="error-heading-image">
-			<img src={mog404} alt="" />
+			<img src={mog404} alt="" width="512" height="512" fetchpriority="high" />
 		</picture>
 	</div>
 	<p class="error-description">{m['error.page.description']()}</p>

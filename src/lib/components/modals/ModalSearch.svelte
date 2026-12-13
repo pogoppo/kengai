@@ -18,7 +18,7 @@
 
 <modal-search>
 	<picture class="modal-search-image">
-		<img src={mogModalSearch} alt="" />
+		<img src={mogModalSearch} alt="" width="1000" height="600" />
 	</picture>
 	<p class="modal-search-description">{m['component.modal.search.description']()}</p>
 	<modal-search-bar>
