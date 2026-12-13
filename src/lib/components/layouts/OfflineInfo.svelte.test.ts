@@ -195,8 +195,8 @@ describe('OfflineInfo', () => {
 
 		const { container } = await render(OfflineInfo);
 
-		// asideタグは存在するが中身が空
-		const aside = container.querySelector('.offline-info');
-		expect(aside?.textContent?.trim()).toBe('');
+		// ライブリージョンの要素は存在するが中身が空
+		const region = container.querySelector('.offline-info');
+		expect(region?.textContent?.trim()).toBe('');
 	});
 });

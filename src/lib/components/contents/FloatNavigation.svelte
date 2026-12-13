@@ -5,7 +5,13 @@
 	import { createHeadroomScroll } from '#lib/utils/navigation.js';
 
 	interface FloatNavigationProps {
-		items: { action: () => void; label: string; icon: IconDefinition; highlight?: boolean }[];
+		items: {
+			action: () => void;
+			label: string;
+			icon: IconDefinition;
+			highlight?: boolean;
+			pressed?: boolean;
+		}[];
 	}
 	let { items }: FloatNavigationProps = $props();
 	let floatNavigationElement: HTMLUListElement;
@@ -20,7 +26,12 @@
 <ul bind:this={floatNavigationElement} class="float-navigation" data-pinned="true">
 	{#each items as item, index (index)}
 		<li>
-			<button onclick={item.action} aria-label={item.label} data-highlight={!!item.highlight}>
+			<button
+				onclick={item.action}
+				aria-label={item.label}
+				aria-pressed={item.pressed}
+				data-highlight={!!item.highlight}
+			>
 				<Icon icon={item.icon} />
 			</button>
 		</li>
@@ -39,7 +50,7 @@
 		transition:
 			transform 0.3s ease,
 			opacity 0.3s ease;
-		&:not([data-pinned='true']) {
+		&:not([data-pinned='true']):not(:focus-within) {
 			transform: translateX(8px);
 			opacity: 0;
 			pointer-events: none;

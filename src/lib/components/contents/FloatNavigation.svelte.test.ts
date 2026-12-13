@@ -89,4 +89,36 @@ describe('FloatNavigation', () => {
 		const button4 = page.getByRole('button', { name: 'Button 4' });
 		await expect.element(button4).toHaveAttribute('data-highlight', 'true');
 	});
+
+	test('pressedが設定されたボタンにaria-pressed属性が適用される', async () => {
+		await render(FloatNavigation, {
+			items: [
+				{ action: vi.fn(), label: 'Toggle On', icon: faCheck, pressed: true },
+				{ action: vi.fn(), label: 'Toggle Off', icon: faCheck, pressed: false },
+				{ action: vi.fn(), label: 'Plain', icon: faCheck }
+			]
+		});
+
+		await expect
+			.element(page.getByRole('button', { name: 'Toggle On' }))
+			.toHaveAttribute('aria-pressed', 'true');
+		await expect
+			.element(page.getByRole('button', { name: 'Toggle Off' }))
+			.toHaveAttribute('aria-pressed', 'false');
+		await expect
+			.element(page.getByRole('button', { name: 'Plain' }))
+			.not.toHaveAttribute('aria-pressed');
+	});
+
+	test('非表示状態でもフォーカスを受けると表示される', async () => {
+		await render(FloatNavigation, { items });
+
+		const list = page.getByRole('list').element() as HTMLElement;
+		list.style.transition = 'none';
+		list.dataset.pinned = 'false';
+		expect(getComputedStyle(list).opacity).toBe('0');
+
+		(page.getByRole('button', { name: 'Action 1' }).element() as HTMLElement).focus();
+		expect(getComputedStyle(list).opacity).toBe('1');
+	});
 });

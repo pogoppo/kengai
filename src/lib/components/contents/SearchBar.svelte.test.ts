@@ -1,6 +1,7 @@
 import { describe, test, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page, userEvent } from 'vitest/browser';
+import { m } from '#lib/paraglide/messages.js';
 import SearchBar from './SearchBar.svelte';
 
 describe('SearchBar', () => {
@@ -9,6 +10,16 @@ describe('SearchBar', () => {
 		await render(SearchBar, { onSearch, placeholder: 'Search here...' });
 
 		const input = page.getByPlaceholder('Search here...');
+		await expect.element(input).toBeInTheDocument();
+	});
+
+	test('入力欄にアクセシブルな名前が付いている', async () => {
+		const onSearch = vi.fn();
+		await render(SearchBar, { onSearch, placeholder: 'Search here...' });
+
+		const input = page.getByRole('searchbox', {
+			name: m['component.search-bar.input.aria-label']()
+		});
 		await expect.element(input).toBeInTheDocument();
 	});
 

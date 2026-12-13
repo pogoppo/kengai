@@ -1,8 +1,20 @@
 import { browser } from '$app/env';
 
+// main要素にフォーカスを移す（キーボード・スクリーンリーダー利用者の読み上げ位置を先頭に戻す）
+export function focusMain(): void {
+	if (!browser) return;
+	const main = document.querySelector('main');
+	if (!main) return;
+	if (!main.hasAttribute('tabindex')) {
+		main.setAttribute('tabindex', '-1');
+	}
+	main.focus({ preventScroll: true });
+}
+
 export function backToTop(): void {
 	if (browser) {
 		window.scrollTo({ top: 0, behavior: 'smooth' });
+		focusMain();
 	}
 }
 

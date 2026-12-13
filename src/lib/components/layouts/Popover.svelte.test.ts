@@ -29,6 +29,17 @@ describe('Popover', () => {
 		await expect.element(tooltip).toHaveTextContent('説明テキスト');
 	});
 
+	test('ライブリージョンは閉じている間も存在し、開くとmessageを含む', async () => {
+		const { rerender } = await render(Popover, { children, message: '説明テキスト' });
+
+		const status = page.getByRole('status');
+		await expect.element(status).toBeInTheDocument();
+		await expect.element(status).toHaveTextContent('');
+
+		await rerender({ children, message: '説明テキスト', open: true });
+		await expect.element(status).toHaveTextContent('説明テキスト');
+	});
+
 	test('閉じる際はトランジション終了後にDOMから削除される', async () => {
 		const { container, rerender } = await render(Popover, {
 			children,

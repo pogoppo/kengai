@@ -46,13 +46,17 @@
 	</SectionBasic>
 
 	<SectionBasic continuously={true}>
-		{#if query && query !== ''}
-			<SectionBasicHeading level={2}>
-				<span class="search-heading">
-					<strong class="search-heading-query">{query}</strong>
-					の検索結果 {results.length} 件
-				</span>
-			</SectionBasicHeading>
+		<div role="status">
+			{#if query}
+				<SectionBasicHeading level={2}>
+					<span class="search-heading">
+						<strong class="search-heading-query">{query}</strong>
+						{m['search.result-count']({ count: results.length })}
+					</span>
+				</SectionBasicHeading>
+			{/if}
+		</div>
+		{#if query}
 			<ArticleList articles={results} />
 		{:else}
 			<DashedBorderBox>

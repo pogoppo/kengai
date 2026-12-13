@@ -34,4 +34,11 @@ describe('Modal', () => {
 		const dialog = document.querySelector('dialog');
 		expect(dialog?.open).toBe(false);
 	});
+
+	test('labelプロパティがダイアログのアクセシブルな名前になる', async () => {
+		await render(Modal, { open: true, label: 'テストダイアログ' });
+
+		const dialog = page.getByRole('dialog', { name: 'テストダイアログ' });
+		await expect.element(dialog).toBeInTheDocument();
+	});
 });

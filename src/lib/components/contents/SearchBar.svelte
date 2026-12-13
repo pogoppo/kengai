@@ -32,6 +32,7 @@
 	<input
 		type="search"
 		class="search-input"
+		aria-label={m['component.search-bar.input.aria-label']()}
 		{placeholder}
 		bind:value
 		bind:this={input}

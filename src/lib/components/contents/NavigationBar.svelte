@@ -13,7 +13,11 @@
 <ul class="navigation-bar">
 	{#each items as item (item.href)}
 		<li>
-			<a href={resolve(item.href)} data-active={item.active}>
+			<a
+				href={resolve(item.href)}
+				data-active={item.active}
+				aria-current={item.active ? 'page' : undefined}
+			>
 				<nav-icon>
 					<Icon icon={item.icon} />
 				</nav-icon>
@@ -26,7 +30,6 @@
 <style>
 	.navigation-bar {
 		display: flex;
-		overflow: hidden;
 		width: fit-content;
 		margin-inline: auto;
 		background-color: var(--color-bg-reverse);
@@ -48,12 +51,20 @@
 				background-color: var(--color-bg-tertiary);
 				pointer-events: none;
 			}
+			&:focus-visible {
+				outline: 2px solid var(--color-fg-reverse);
+				outline-offset: -4px;
+			}
 		}
 		> li:first-child > a {
 			padding-left: 1.25rem;
+			border-start-start-radius: 999px;
+			border-end-start-radius: 999px;
 		}
 		> li:last-child > a {
 			padding-right: 1.25rem;
+			border-start-end-radius: 999px;
+			border-end-end-radius: 999px;
 		}
 		nav-icon {
 			opacity: 0.75;

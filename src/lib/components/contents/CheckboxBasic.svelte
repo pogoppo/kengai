@@ -22,16 +22,16 @@
 		onchange?: (event: Event) => void;
 	} = $props();
 
-	function handleKeydown(event: KeyboardEvent) {
+	function handleKeydown(event: KeyboardEvent & { currentTarget: HTMLInputElement }) {
 		if (disabled) return;
-		if (event.key === ' ' || event.key === 'Enter') {
+		if (event.key === 'Enter') {
 			event.preventDefault();
-			checked = !checked;
+			event.currentTarget.click();
 		}
 	}
 </script>
 
-<label class="checkbox-basic" data-disabled={disabled}>
+<span class="checkbox-basic" data-disabled={disabled}>
 	<input
 		type="checkbox"
 		bind:checked
@@ -49,7 +49,7 @@
 			<Icon icon={faCheck} />
 		</check-icon>
 	</checkbox-visual>
-</label>
+</span>
 
 <style>
 	.checkbox-basic {
@@ -66,9 +66,14 @@
 		}
 
 		> input[type='checkbox'] {
-			pointer-events: none;
 			position: absolute;
+			z-index: 1;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			margin: 0;
 			opacity: 0;
+			cursor: inherit;
 			&:focus-visible + checkbox-visual {
 				outline: 2px solid var(--color-accent-primary);
 				outline-offset: 2px;

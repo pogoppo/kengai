@@ -171,4 +171,50 @@ describe('GlobalNavigation', () => {
 		await expect.element(addFavBtn).toBeInTheDocument();
 		await expect.element(addFavBtn).toHaveAttribute('data-highlight', 'false');
 	});
+
+	test('お気に入りボタンは登録状態をaria-pressedで伝える', async () => {
+		mocks.pathname = '/article/_mock/example';
+		mocks.favoriteCheck.mockReturnValue(false);
+		await render(GlobalNavigation, { isArticlePage: true });
+
+		const addFavBtn = user.getByRole('button', {
+			name: m['component.sub-navigation.add-favorite.label']()
+		});
+		await expect.element(addFavBtn).toHaveAttribute('aria-pressed', 'false');
+
+		mocks.favoriteCheck.mockReturnValue(true);
+		await addFavBtn.click({ force: true });
+		await expect.element(addFavBtn).toHaveAttribute('aria-pressed', 'true');
+	});
+
+	test('検索・トップへ戻るボタンにはaria-pressedが付かない', async () => {
+		await render(GlobalNavigation, { isArticlePage: true });
+
+		await expect
+			.element(user.getByRole('button', { name: m['component.sub-navigation.search.label']() }))
+			.not.toHaveAttribute('aria-pressed');
+		await expect
+			.element(
+				user.getByRole('button', { name: m['component.sub-navigation.back-to-top.label']() })
+			)
+			.not.toHaveAttribute('aria-pressed');
+	});
+
+	test('トップへ戻るボタンでmain要素にフォーカスが移る', async () => {
+		const main = document.createElement('main');
+		document.body.prepend(main);
+		try {
+			await render(GlobalNavigation);
+
+			const backToTopBtn = user.getByRole('button', {
+				name: m['component.sub-navigation.back-to-top.label']()
+			});
+			await backToTopBtn.click({ force: true });
+
+			expect(document.activeElement).toBe(main);
+			expect(main.getAttribute('tabindex')).toBe('-1');
+		} finally {
+			main.remove();
+		}
+	});
 });

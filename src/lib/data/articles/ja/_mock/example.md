@@ -85,7 +85,7 @@ greet('World');
 
 ## 動画の埋め込み例
 
-<youtube-embed src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="YouTube video player"></youtube-embed>
+<youtube-embed src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="埋め込み動画のサンプル"></youtube-embed>
 
 ## 記事リンクカードの例
 

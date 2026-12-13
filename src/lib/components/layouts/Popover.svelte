@@ -19,14 +19,16 @@
 
 <popover-wrapper style="--popover-anchor-name: {anchorName}">
 	{@render children()}
-	{#if open}
-		<opacity-effect>
-			<popover-arrow transition:fly={flyParams}></popover-arrow>
-			<popover-box role="tooltip" transition:fly={flyParams}>
-				{message}
-			</popover-box>
-		</opacity-effect>
-	{/if}
+	<popover-status role="status">
+		{#if open}
+			<opacity-effect>
+				<popover-arrow transition:fly={flyParams}></popover-arrow>
+				<popover-box role="tooltip" transition:fly={flyParams}>
+					{message}
+				</popover-box>
+			</opacity-effect>
+		{/if}
+	</popover-status>
 </popover-wrapper>
 
 <style>

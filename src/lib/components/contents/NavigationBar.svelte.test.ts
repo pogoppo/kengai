@@ -45,8 +45,10 @@ describe('NavigationBar', () => {
 
 		const activeLink = page.getByRole('link', { name: 'ホーム' });
 		await expect.element(activeLink).toHaveAttribute('data-active', 'true');
+		await expect.element(activeLink).toHaveAttribute('aria-current', 'page');
 
 		const inactiveLink = page.getByRole('link', { name: '検索' });
 		await expect.element(inactiveLink).toHaveAttribute('data-active', 'false');
+		await expect.element(inactiveLink).not.toHaveAttribute('aria-current');
 	});
 });

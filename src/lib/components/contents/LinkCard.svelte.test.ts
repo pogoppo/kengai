@@ -30,8 +30,9 @@ describe('LinkCard', () => {
 			href: ''
 		});
 
-		const img = page.getByAltText('Card Label');
-		await expect.element(img).toBeInTheDocument();
+		const img = page.getByRole('link').element().querySelector('img');
+		expect(img).not.toBeNull();
+		await expect.element(img).toHaveAttribute('alt', '');
 		await expect.element(img).toHaveAttribute('src', imgDataUrl);
 	});
 });

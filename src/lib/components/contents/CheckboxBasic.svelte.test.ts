@@ -174,6 +174,26 @@ describe('CheckboxBasic', () => {
 		expect(onchangeMock).toHaveBeenCalledOnce();
 	});
 
+	test('キーボード操作でもonchange コールバックが呼び出される', async () => {
+		const onchangeMock = vi.fn();
+
+		await render(CheckboxBasic, {
+			onchange: onchangeMock,
+			ariaLabel: 'キーボードonchange付きチェックボックス'
+		});
+
+		const checkbox = page.getByRole('checkbox', { name: 'キーボードonchange付きチェックボックス' });
+		checkbox.element().focus();
+
+		await userEvent.keyboard(' ');
+		expect(onchangeMock).toHaveBeenCalledTimes(1);
+		await expect.element(checkbox).toBeChecked();
+
+		await userEvent.keyboard('{Enter}');
+		expect(onchangeMock).toHaveBeenCalledTimes(2);
+		await expect.element(checkbox).not.toBeChecked();
+	});
+
 	test('チェック状態に応じてdata-checked属性が変わる', async () => {
 		const { container } = await render(CheckboxBasic, {
 			ariaLabel: 'data-checked確認用チェックボックス'
@@ -193,8 +213,8 @@ describe('CheckboxBasic', () => {
 			ariaLabel: 'data-disabled確認用チェックボックス'
 		});
 
-		const label = container.querySelector<HTMLLabelElement>('.checkbox-basic');
-		await expect.element(label).toHaveAttribute('data-disabled', 'true');
+		const wrapper = container.querySelector<HTMLElement>('.checkbox-basic');
+		await expect.element(wrapper).toHaveAttribute('data-disabled', 'true');
 	});
 
 	test('有効状態のときdata-disabled属性がfalseになる', async () => {
@@ -203,8 +223,8 @@ describe('CheckboxBasic', () => {
 			ariaLabel: 'data-disabled確認用チェックボックス'
 		});
 
-		const label = container.querySelector<HTMLLabelElement>('.checkbox-basic');
-		await expect.element(label).toHaveAttribute('data-disabled', 'false');
+		const wrapper = container.querySelector<HTMLElement>('.checkbox-basic');
+		await expect.element(wrapper).toHaveAttribute('data-disabled', 'false');
 	});
 
 	test('複数のプロパティを組み合わせて使用できる', async () => {

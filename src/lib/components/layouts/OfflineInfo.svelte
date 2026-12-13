@@ -83,7 +83,7 @@
 	});
 </script>
 
-<aside class="offline-info">
+<div class="offline-info" role="status">
 	{#if swState === 'not-installed'}
 		{#if isOnline === true}
 			<effect-wrapper class="offline-info-install-effect">
@@ -131,7 +131,7 @@
 			{m['component.offline-info.error']()}
 		</p>
 	{/if}
-</aside>
+</div>
 
 <style>
 	.offline-info {

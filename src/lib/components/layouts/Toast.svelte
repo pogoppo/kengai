@@ -7,7 +7,7 @@
 	import { toastState } from '#lib/stores/toast.svelte.js';
 </script>
 
-<aside class="toast-group" aria-live="polite">
+<div class="toast-group" aria-live="polite">
 	{#each toastState.toasts as toast (toast.id)}
 		<toast-item transition:scale={{ duration: 200, start: 0.9, easing: cubicInOut }}>
 			<toast-message>{toast.message}</toast-message>
@@ -20,7 +20,7 @@
 			</button>
 		</toast-item>
 	{/each}
-</aside>
+</div>
 
 <style>
 	.toast-group {

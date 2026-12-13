@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { faStar, faTrashCan } from '@fortawesome/free-solid-svg-icons';
 	import { m } from '#lib/paraglide/messages.js';
 	import Breadcrumbs from '#lib/components/layouts/Breadcrumbs.svelte';
@@ -12,6 +12,7 @@
 	import { favoriteState } from '#lib/stores/favorite.svelte.js';
 	import { toastState } from '#lib/stores/toast.svelte.js';
 	import { articleRepository } from '#lib/repositories/article.js';
+	import { focusMain } from '#lib/utils/navigation.js';
 
 	// ハイドレーション不整合を防ぐ
 	let mounted = $state(false);
@@ -29,7 +30,9 @@
 		isEditMode = !isEditMode;
 	}
 
-	function handleDeleteClick() {
+	let headerElement: HTMLElement | undefined = $state();
+
+	async function handleDeleteClick() {
 		if (window.confirm(m['favorite.delete-confirm']()) === false) {
 			return;
 		}
@@ -41,6 +44,15 @@
 		checkedArticles = new Set();
 		isEditMode = false;
 		toastState.show(m['favorite.toast.deleted']());
+
+		// 削除ボタンが消えてフォーカスが失われるため、編集ボタンへ戻す
+		await tick();
+		const editButton = headerElement?.querySelector('button');
+		if (editButton && !editButton.disabled) {
+			editButton.focus();
+		} else {
+			focusMain();
+		}
 	}
 </script>
 
@@ -55,7 +67,7 @@
 
 <main class="favorite">
 	<SectionBasic>
-		<header class="favorite-header">
+		<header class="favorite-header" bind:this={headerElement}>
 			<SectionBasicHeading level={2} icon={faStar}>
 				{m['favorite.page.title']()}
 			</SectionBasicHeading>

@@ -13,7 +13,7 @@
 <a class="link-card" href={resolve(href)}>
 	{#if image}
 		<picture class="card-image">
-			<img src={image} alt={label} />
+			<img src={image} alt="" />
 		</picture>
 	{/if}
 	<h3 class="card-label">{label}</h3>

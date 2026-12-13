@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { createRawSnippet, mount, unmount } from 'svelte';
+	import { createRawSnippet, mount, unmount, type ComponentProps } from 'svelte';
 	import { page } from '$app/state';
 	import type { Path } from '$app/types';
 	import { m } from '#lib/paraglide/messages.js';
@@ -51,7 +51,7 @@
 		return favoriteState.check(key);
 	});
 	let subNavigation = $derived.by(() => {
-		const items = [
+		const items: ComponentProps<typeof FloatNavigation>['items'] = [
 			{
 				action: actionSearchArticles,
 				label: m['component.sub-navigation.search.label'](),
@@ -71,7 +71,8 @@
 				action: () => actionAddFavorite(key),
 				label: m['component.sub-navigation.add-favorite.label'](),
 				icon: faStar,
-				highlight: isFavorite
+				highlight: isFavorite,
+				pressed: isFavorite
 			});
 		}
 		return items;
@@ -97,7 +98,7 @@
 		};
 	});
 	function actionSearchArticles() {
-		modalState.open(modalSearchSnippet);
+		modalState.open(modalSearchSnippet, m['component.sub-navigation.search.label']());
 	}
 </script>
 

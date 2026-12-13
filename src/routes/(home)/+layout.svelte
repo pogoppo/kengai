@@ -10,6 +10,6 @@
 <GlobalHeader isHome={true} />
 {@render children()}
 <GlobalNavigation />
-<Modal bind:open={modalState.isOpen}>
+<Modal bind:open={modalState.isOpen} label={modalState.label}>
 	{@render modalState.content?.()}
 </Modal>

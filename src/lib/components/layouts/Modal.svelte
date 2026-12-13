@@ -1,9 +1,15 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faXmark } from '@fortawesome/free-solid-svg-icons';
 	import { m } from '#lib/paraglide/messages.js';
 
-	let { open = $bindable(false), children = null } = $props();
+	interface ModalProps {
+		open?: boolean;
+		label?: string;
+		children?: Snippet | null;
+	}
+	let { open = $bindable(false), label, children = null }: ModalProps = $props();
 	let dialog: HTMLDialogElement | null = null;
 
 	$effect(() => {
@@ -15,7 +21,7 @@
 	});
 </script>
 
-<dialog class="modal" bind:this={dialog} onclose={() => (open = false)}>
+<dialog class="modal" aria-label={label} bind:this={dialog} onclose={() => (open = false)}>
 	{@render children?.()}
 	<button class="modal-close" onclick={() => (open = false)}>
 		<close-icon>
