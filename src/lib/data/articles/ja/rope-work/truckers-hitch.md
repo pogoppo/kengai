@@ -19,13 +19,13 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/truckers-hitch/step1.webp" alt="南京結びの手順1">
-  <figcaption>ロープの途中に<a href="/article/rope-work/slip-knot">引き解け結び</a>で輪を作ります。</figcaption>
+  <figcaption>ロープの途中に<a href="/article/rope-work/slip-knot">引き解け結び</a>でループを作ります。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/truckers-hitch/step2.webp" alt="南京結びの手順2">
   <img src="/images/articles/rope-work/truckers-hitch/step3.webp" alt="南京結びの手順3">
-  <figcaption>ロープの先端をポールなどに回し、そのまま輪に通します。</figcaption>
+  <figcaption>動端をポールなどに回し、そのままループに通します。</figcaption>
 </figure>
 
 <figure>

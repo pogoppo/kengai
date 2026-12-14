@@ -17,18 +17,18 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/taut-line-hitch/step1.webp" alt="自在結びの手順1" data-aspect-ratio="4/3">
-  <figcaption>ポールやペグに対してロープの先端を被せます。</figcaption>
+  <figcaption>ポールやペグにロープの動端を掛けます。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/taut-line-hitch/step2.webp" alt="自在結びの手順2" data-aspect-ratio="4/3">
-  <figcaption>根元の上を通し、輪を作りながら<strong>2回</strong>巻き付けます。</figcaption>
+  <figcaption>本線の上を通し、ループの内側に向かって本線に<strong>2回</strong>巻き付けます。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/taut-line-hitch/step3.webp" alt="自在結びの手順3" data-aspect-ratio="4/3">
   <img src="/images/articles/rope-work/taut-line-hitch/step4.webp" alt="自在結びの手順4">
-  <figcaption>そのまま上を通りつつ、根元で<a href="/article/rope-work/half-hitch">ひと結び</a>を作り、締めて完成です。</figcaption>
+  <figcaption>そのまま上を通りつつ、本線に<a href="/article/rope-work/half-hitch">ひと結び</a>を作り、締めて完成です。</figcaption>
 </figure>
 
 ## 完成形

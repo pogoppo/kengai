@@ -8,24 +8,24 @@ published: true
 
 ![八の字結びのイメージ](/images/articles/rope-work/figure-eight/final.webp)
 
-八の字結びはロープの先端にこぶを作る止め結びです。  
+八の字結びはロープの末端にこぶを作る止め結びです。  
 強く締まった後でもほどきやすいため、ロープの抜け止めとして広く使われます。
 
 ## 結び方
 
 <figure>
   <img src="/images/articles/rope-work/figure-eight/step1.webp" alt="八の字結びの手順1">
-  <figcaption>ロープの先端からある程度の長さを取り出します。</figcaption>
+  <figcaption>動端を長めに取ります。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/figure-eight/step2.webp" alt="八の字結びの手順2">
-  <figcaption>2回ひねり、2つの輪を作ります。ここでは反時計回りにひねります。</figcaption>
+  <figcaption>2回ひねり、2つのループを作ります。ここでは反時計回りにひねります。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/figure-eight/step3.webp" alt="八の字結びの手順3">
-  <figcaption>上部の輪にロープの先端を上から通し、そのまま締めて完成です。</figcaption>
+  <figcaption>上部のループに動端を上から通し、そのまま締めて完成です。</figcaption>
 </figure>
 
 ## 完成形

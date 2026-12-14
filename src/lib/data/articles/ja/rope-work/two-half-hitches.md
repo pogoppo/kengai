@@ -17,23 +17,23 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/two-half-hitches/step1.webp" alt="ふた結びの手順1" data-aspect-ratio="3/2">
-  <figcaption>ポールやリングに対してロープの先端を被せます。</figcaption>
+  <figcaption>ポールやリングにロープの動端を掛けます。</figcaption>
 </figure>
 
-ここからは根元に対して[巻き結び](/article/rope-work/clove-hitch)を行います。
+ここからは本線に対して[巻き結び](/article/rope-work/clove-hitch)を行います。
 
 <figure>
   <img src="/images/articles/rope-work/two-half-hitches/step2.webp" alt="ふた結びの手順2" data-aspect-ratio="3/2">
   <img src="/images/articles/rope-work/two-half-hitches/step3.webp" alt="ふた結びの手順3" data-aspect-ratio="3/2">
   <figcaption>
-	  根元に対して1回巻き付けます。重なり順に注意してください。
+	  本線に対して1回巻き付けます。重なり順に注意してください。
     <br/>ここで2回巻き付けると<a href="/article/rope-work/taut-line-hitch">自在結び</a>になります。
 	</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/two-half-hitches/step4.webp" alt="ふた結びの手順4" data-aspect-ratio="3/2">
-  <figcaption>もう一度巻き付けます。巻き付ける際にロープの間を通し、そのまま締めて完成です。</figcaption>
+  <figcaption>もう一度巻き付けます。巻き付ける際に動端をロープの間に通し、そのまま締めて完成です。</figcaption>
 </figure>
 
 ## 完成形
@@ -43,6 +43,6 @@ published: true
 ### ふた回りふた結び (Round Turn & Two Half Hitches)
 
 ふた回りふた結びは通常より強固にしたい場合に使います。  
-違いは最初の輪を二重にするだけで、後は通常のふた結びと同じ手順です。
+違いは最初にポールへ回す部分を2周（ラウンドターン）にするだけで、後は通常のふた結びと同じ手順です。
 
 ![ふた結びの完成形2](/images/articles/rope-work/two-half-hitches/final2.webp)

@@ -18,17 +18,17 @@ published: true
 <figure>
   <img src="/images/articles/rope-work/square-knot/step1.webp" alt="本結びの手順1" data-aspect-ratio="2/1">
   <img src="/images/articles/rope-work/square-knot/step2.webp" alt="本結びの手順2" data-aspect-ratio="2/1">
-  <figcaption>ロープの先端同士を交差させ、巻き付けます。</figcaption>
+  <figcaption>2本のロープの動端同士を交差させ、巻き付けます。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/square-knot/step3.webp" alt="本結びの手順3" data-aspect-ratio="2/1">
-  <figcaption>そのまま片方のロープで輪を作ります。先端と根元が同じ側に並ぶようにしてください。</figcaption>
+  <figcaption>そのまま片方のロープでバイトを作ります。動端と本線が同じ側に並ぶようにしてください。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/square-knot/step4.webp" alt="本結びの手順4" data-aspect-ratio="2/1">
-  <figcaption>もう片方の先端を輪の中に通し、結び目を締めて完成です。</figcaption>
+  <figcaption>もう片方の動端をバイトの中に通し、結び目を締めて完成です。</figcaption>
 </figure>
 
 ## 完成形

@@ -15,7 +15,7 @@ published: true
 
 ## 結び方（ループ）
 
-あらかじめ輪にしたロープ（プルージックコード）で結ぶ方法です。  
+あらかじめループ状にしたロープ（プルージックコード）で結ぶ方法です。  
 プルージックコードの作り方は[二重テグス結び](./double-fishermans-knot)を参照してください。
 
 <link-card category="rope-work" slug="double-fishermans-knot"></link-card>
@@ -28,7 +28,7 @@ published: true
 <figure>
   <img src="/images/articles/rope-work/prusik-knot/step1-2.webp" alt="プルージック・ノットの手順（ループ）2">
   <img src="/images/articles/rope-work/prusik-knot/step1-3.webp" alt="プルージック・ノットの手順（ループ）3">
-  <figcaption>輪の間を通すように棒に巻き付けます。</figcaption>
+  <figcaption>ループの中を通すように棒に巻き付けます。</figcaption>
 </figure>
 
 <figure>
@@ -38,7 +38,7 @@ published: true
 
 ## 結び方（ストレート）
 
-輪にしていないロープで結ぶ方法です。
+ループ状にしていないロープで結ぶ方法です。
 
 <figure>
   <img src="/images/articles/rope-work/prusik-knot/step2-1.webp" alt="プルージック・ノットの手順（ストレート）1">
@@ -47,7 +47,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/prusik-knot/step2-2.webp" alt="プルージック・ノットの手順（ストレート）2">
-  <figcaption>そのまま根元の前を通します。</figcaption>
+  <figcaption>そのまま本線の前を通します。</figcaption>
 </figure>
 
 <figure>

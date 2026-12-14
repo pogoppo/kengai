@@ -27,7 +27,7 @@ published: true
 <figure>
   <img src="/images/articles/rope-work/constrictor-knot/step3.webp" alt="固め結びの手順3" data-aspect-ratio="2/1">
   <img src="/images/articles/rope-work/constrictor-knot/step4.webp" alt="固め結びの手順4" data-aspect-ratio="2/1">
-  <figcaption>根元の上を通し、結び目を締めて完成です。</figcaption>
+  <figcaption>本線の上を通し、結び目を締めて完成です。</figcaption>
 </figure>
 
 ## 完成形

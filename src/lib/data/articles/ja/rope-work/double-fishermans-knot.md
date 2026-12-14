@@ -9,7 +9,7 @@ published: true
 ![二重テグス結びのイメージ](/images/articles/rope-work/double-fishermans-knot/final.webp)
 
 二重テグス結びは2本のロープをしっかりと繋ぐ結びです。  
-解けにくいため、主にロープの輪（プルージックコード）を作るのに使われます。
+解けにくいため、主にループ状のロープ（プルージックコード）を作るのに使われます。
 
 ## 結び方
 
@@ -21,7 +21,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/double-fishermans-knot/step3.webp" alt="二重テグス結びの手順3">
-  <figcaption>ロープの先端を巻き付けた間へ通します。</figcaption>
+  <figcaption>動端を巻き付けた内側へ通します。</figcaption>
 </figure>
 
 <figure>

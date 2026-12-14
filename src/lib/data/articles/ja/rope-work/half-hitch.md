@@ -11,17 +11,19 @@ published: true
 ポールやリング、ロープに繋ぐ基本の結びです。  
 単体では信頼性が低いですが、様々な結びの一部として使われます。
 
+※「動端」「本線」「ループ」などの用語は[ロープの各部の名称](/article/rope-work/rope-terminology)を参照してください。
+
 ## 結び方
 
 <figure>
   <img src="/images/articles/rope-work/half-hitch/step1.webp" alt="ひと結びの手順1" data-aspect-ratio="2/1">
   <img src="/images/articles/rope-work/half-hitch/step2.webp" alt="ひと結びの手順2" data-aspect-ratio="2/1">
-  <figcaption>ポールなどにロープを回しつつ、輪を作ります。</figcaption>
+  <figcaption>ポールなどにロープを回し、本線と交差させてループを作ります。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/half-hitch/step3.webp" alt="ひと結びの手順3" data-aspect-ratio="2/1">
-  <figcaption>輪の中にロープの先端を通し、根元を引き締めて完成です。</figcaption>
+  <figcaption>ループの中に動端を通し、本線を引いて締めて完成です。</figcaption>
 </figure>
 
 ## 完成形
