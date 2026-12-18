@@ -18,7 +18,7 @@
 	},
 	{
 		"slug": "rope-work-basic",
-		"image": "/images/groups/rope-work-basic.webp",
+		"image": "/images/featured/rope-work-basic.webp",
 		"sections": [
 			{
 				"category": "rope-work",
@@ -53,7 +53,7 @@
 	},
 	{
 		"slug": "tarp-camping-basic",
-		"image": "/images/groups/tarp-camping-basic.webp",
+		"image": "/images/featured/tarp-camping-basic.webp",
 		"sections": [
 			{
 				"category": "tarp",

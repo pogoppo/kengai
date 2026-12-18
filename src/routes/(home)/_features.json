@@ -6,22 +6,27 @@
 	},
 	{
 		"key": "rope-work-basic",
-		"image": "/images/groups/rope-work-basic.webp",
+		"image": "/images/featured/rope-work-basic.webp",
 		"href": "/group/rope-work-basic"
 	},
 	{
 		"key": "rope-work",
-		"image": "/images/categories/rope-work.webp",
+		"image": "/images/featured/rope-work.webp",
 		"href": "/category/rope-work"
 	},
 	{
 		"key": "tarp-camping-basic",
-		"image": "/images/groups/tarp-camping-basic.webp",
+		"image": "/images/featured/tarp-camping-basic.webp",
 		"href": "/group/tarp-camping-basic"
 	},
 	{
 		"key": "tarp",
-		"image": "/images/categories/tarp.webp",
+		"image": "/images/featured/tarp.webp",
 		"href": "/category/tarp"
+	},
+	{
+		"key": "dictionary",
+		"image": "/images/featured/dictionary.webp",
+		"href": "/dictionary"
 	}
 ]

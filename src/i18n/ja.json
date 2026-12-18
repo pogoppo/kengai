@@ -47,6 +47,8 @@
 	"home.feature.tarp-camping-basic.description": "タープ泊で定番の張り方とロープワーク。",
 	"home.feature.tarp.label": "タープ(全記事)",
 	"home.feature.tarp.description": "タープカテゴリの記事一覧。",
+	"home.feature.dictionary.label": "用語集",
+	"home.feature.dictionary.description": "記事で使われている用語をカテゴリごとにまとめています。",
 
 	"faq.page.title": "よくある質問",
 	"faq.page.description": "アプリの使い方やオフライン利用に関する質問と回答です。",
