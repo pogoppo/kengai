@@ -12,9 +12,7 @@ export const load: PageServerLoad = ({ params }) => {
 	const articles = articleRepository.findByCategory(category);
 
 	if (!articles || articles.length === 0) {
-		return error(404, {
-			message: 'Category not found'
-		});
+		error(404, 'Category not found');
 	}
 
 	return {

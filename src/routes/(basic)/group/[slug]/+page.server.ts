@@ -19,10 +19,10 @@ export const load: PageServerLoad = ({ params }) => {
 	} catch (err) {
 		if (err instanceof GroupServiceError) {
 			if (err.code === 'NOT_FOUND') {
-				throw error(404, { message: err.message });
+				error(404, err.message);
 			}
 		}
 		console.error(err);
-		throw error(500, 'Failed to load group data');
+		error(500, 'Failed to load group data');
 	}
 };
