@@ -9,7 +9,7 @@ published: true
 ![プルージック・ノットのイメージ](/images/articles/rope-work/prusik-knot/final.webp)
 
 摩擦が強いため、ロープやポールにしっかりと固定することができます。  
-ランタンなどを吊るすループを作るのにも適しています。
+ランタンなどを吊るす<glossary-term category="rope-work" key="loop">ループ</glossary-term>を作るのにも適しています。
 
 2種類の結び方があります。
 
@@ -47,7 +47,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/prusik-knot/step2-2.webp" alt="プルージック・ノットの手順（ストレート）2">
-  <figcaption>そのまま本線の前を通します。</figcaption>
+  <figcaption>そのまま<glossary-term category="rope-work" key="standing-part">本線</glossary-term>の前を通します。</figcaption>
 </figure>
 
 <figure>

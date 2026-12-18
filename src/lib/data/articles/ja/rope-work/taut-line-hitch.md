@@ -17,12 +17,12 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/taut-line-hitch/step1.webp" alt="自在結びの手順1" data-aspect-ratio="4/3">
-  <figcaption>ポールやペグにロープの動端を掛けます。</figcaption>
+  <figcaption>ポールやペグにロープの<glossary-term category="rope-work" key="running-end">動端</glossary-term>を掛けます。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/taut-line-hitch/step2.webp" alt="自在結びの手順2" data-aspect-ratio="4/3">
-  <figcaption>本線の上を通し、ループの内側に向かって本線に<strong>2回</strong>巻き付けます。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="standing-part">本線</glossary-term>の上を通し、<glossary-term category="rope-work" key="loop">ループ</glossary-term>の内側に向かって本線に<strong>2回</strong>巻き付けます。</figcaption>
 </figure>
 
 <figure>

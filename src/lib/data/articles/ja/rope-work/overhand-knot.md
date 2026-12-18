@@ -9,9 +9,9 @@ published: true
 ![止め結びのイメージ](/images/articles/rope-work/overhand-knot/final.webp)
 
 止め結びは最も基本的な結びです。  
-単体では信頼性が低く、他の結びの末端処理などに使われます。
+単体では信頼性が低く、他の結びの<glossary-term category="rope-work" key="end">末端処理</glossary-term>などに使われます。
 
-※「動端」「本線」「ループ」などの用語は[ロープの各部の名称](/article/rope-work/rope-terminology)を参照してください。
+※文中の用語はタップすると説明を表示できます。用語の一覧は[ロープワークの用語集](/dictionary/rope-work)を参照してください。
 
 何かに結び付ける際には「[ひと結び](/article/rope-work/half-hitch)」と呼びます。
 
@@ -21,12 +21,12 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/overhand-knot/step1.webp" alt="止め結びの手順1" data-aspect-ratio="2/1">
-  <figcaption>ループを作ります。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="loop">ループ</glossary-term>を作ります。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/overhand-knot/step2.webp" alt="止め結びの手順2" data-aspect-ratio="2/1">
-  <figcaption>動端をループに通し、締めて完成です。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="running-end">動端</glossary-term>をループに通し、締めて完成です。</figcaption>
 </figure>
 
 ## 完成形

@@ -8,7 +8,7 @@ published: true
 
 ![もやい結びのイメージ](/images/articles/rope-work/bowline-knot/final.webp)
 
-もやい結びはロープの末端にループを作る結びです。  
+もやい結びはロープの<glossary-term category="rope-work" key="end">末端</glossary-term>に<glossary-term category="rope-work" key="loop">ループ</glossary-term>を作る結びです。  
 強固でありながらも簡単にほどくことができるため、アウトドアで広く使われています。
 
 ## 結び方
@@ -20,12 +20,12 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/bowline-knot/step2.webp" alt="もやい結びの手順2">
-  <figcaption>動端をループの下から通します。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="running-end">動端</glossary-term>をループの下から通します。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/bowline-knot/step3.webp" alt="もやい結びの手順3">
-  <figcaption>本線の下を通します。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="standing-part">本線</glossary-term>の下を通します。</figcaption>
 </figure>
 
 <figure>

@@ -21,7 +21,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/double-fishermans-knot/step3.webp" alt="二重テグス結びの手順3">
-  <figcaption>動端を巻き付けた内側へ通します。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="running-end">動端</glossary-term>を巻き付けた内側へ通します。</figcaption>
 </figure>
 
 <figure>

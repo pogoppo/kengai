@@ -9,7 +9,7 @@ published: true
 ![巻き結びのイメージ](/images/articles/rope-work/clove-hitch/final.webp)
 
 ポールや木などに巻き付ける際に便利な結びです。  
-末端処理にも使えます。
+<glossary-term category="rope-work" key="end">末端処理</glossary-term>にも使えます。
 
 ## 結び方
 
@@ -25,7 +25,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/clove-hitch/step3.webp" alt="巻き結びの手順3" data-aspect-ratio="2/1">
-  <figcaption>巻き付ける際に動端をポールとロープの間に通し、そのまま締めて完成です。</figcaption>
+  <figcaption>巻き付ける際に<glossary-term category="rope-work" key="running-end">動端</glossary-term>をポールとロープの間に通し、そのまま締めて完成です。</figcaption>
 </figure>
 
 ## 完成形

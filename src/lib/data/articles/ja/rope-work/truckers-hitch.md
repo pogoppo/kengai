@@ -19,18 +19,18 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/truckers-hitch/step1.webp" alt="南京結びの手順1">
-  <figcaption>ロープの途中に<a href="/article/rope-work/slip-knot">引き解け結び</a>でループを作ります。</figcaption>
+  <figcaption>ロープの途中に<a href="/article/rope-work/slip-knot">引き解け結び</a>で<glossary-term category="rope-work" key="loop">ループ</glossary-term>を作ります。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/truckers-hitch/step2.webp" alt="南京結びの手順2">
   <img src="/images/articles/rope-work/truckers-hitch/step3.webp" alt="南京結びの手順3">
-  <figcaption>動端をポールなどに回し、そのままループに通します。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="running-end">動端</glossary-term>をポールなどに回し、そのままループに通します。</figcaption>
 </figure>
 
 <figure>
   <img src="/images/articles/rope-work/truckers-hitch/step4.webp" alt="南京結びの手順4">
-  <figcaption>通したロープを引いてテンションをかけ、最後に<a href="/article/rope-work/clove-hitch">巻き結び</a>などで末端処理を行い完成です。</figcaption>
+  <figcaption>通したロープを引いてテンションをかけ、最後に<a href="/article/rope-work/clove-hitch">巻き結び</a>などで<glossary-term category="rope-work" key="end">末端処理</glossary-term>を行い完成です。</figcaption>
 </figure>
 
 <link-card category="rope-work" slug="clove-hitch"></link-card>

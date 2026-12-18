@@ -24,7 +24,10 @@
 				"category": "rope-work",
 				"articles": [
 					{
-						"slug": "rope-terminology"
+						"slug": "overhand-knot"
+					},
+					{
+						"slug": "half-hitch"
 					},
 					{
 						"slug": "square-knot"
