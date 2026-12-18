@@ -1,27 +1,28 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { ArticleListSection } from './ArticleListSection';
 
 export class GroupPage extends BasePage {
+	readonly heading: Locator;
+	readonly description: Locator;
+
 	constructor(page: Page) {
 		super(page);
+		this.heading = page.getByRole('heading', { level: 1 });
+		this.description = page.locator('.group-description');
 	}
 
 	/**
-	 * 指定したカテゴリの記事リストを取得
-	 * @param categorySlug カテゴリのスラッグ (例: 'rope-work')
+	 * カテゴリごとのセクション（見出し・「全項目を見る」リンク・記事一覧）
 	 */
-	getArticleList(categorySlug: string): Locator {
-		// 特定のカテゴリセクションを探すロジック。
-		// 現状のDOM構造が明確でないため、hrefに特定のカテゴリを含むリンクを探す戦略をとる
-		// または、親コンポーネントを特定できるならそこから絞り込む
-		return this.page.locator(`a[href*="/article/${categorySlug}/"]`);
-	}
-
-	/**
-	 * 指定したカテゴリのN番目の記事をクリック
-	 */
-	async clickArticle(categorySlug: string, index: number = 0) {
-		const articles = this.getArticleList(categorySlug);
-		await articles.nth(index).click();
+	section(categoryLabel: string) {
+		const root = this.page.locator('main section').filter({
+			has: this.page.getByRole('heading', { level: 2, name: categoryLabel })
+		});
+		return {
+			root,
+			moreLink: root.getByRole('link', { name: '全項目を見る' }),
+			articles: new ArticleListSection(root)
+		};
 	}
 }

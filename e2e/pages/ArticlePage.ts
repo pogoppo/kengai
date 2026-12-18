@@ -1,19 +1,49 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class ArticlePage extends BasePage {
-	readonly articleTitle: Locator;
-	readonly breadcrumbs: Locator;
-	readonly contentBody: Locator;
+	readonly title: Locator;
+	readonly categoryLink: Locator;
+	readonly tagLinks: Locator;
+	readonly content: Locator;
+	readonly dates: Locator;
+	readonly favoriteButton: Locator;
 
 	constructor(page: Page) {
 		super(page);
-		this.articleTitle = page.locator('h1'); // 記事タイトル
-		this.breadcrumbs = page.locator('.breadcrumbs'); // パンくずリスト
-		this.contentBody = page.locator('main article'); // 記事本文エリア (仮定)
+		const article = page.getByRole('main').getByRole('article');
+		this.title = article.getByRole('heading', { level: 1 });
+		this.categoryLink = article.locator('.article-category a');
+		this.tagLinks = article.locator('.article-tags a');
+		this.content = article.locator('.article-content');
+		this.dates = article.locator('article-date');
+		this.favoriteButton = this.globalNavigation.getByRole('button', { name: 'お気に入り登録' });
 	}
 
-	getBreadcrumbLink(path: string): Locator {
-		return this.breadcrumbs.locator(`a[href="${path}"]`);
+	tagLink(tag: string): Locator {
+		return this.tagLinks.filter({ hasText: `#${tag}` });
+	}
+
+	/**
+	 * 記事本文中の用語（<glossary-term>）。Shadow DOM内のボタンとPopoverを含む
+	 */
+	glossaryTerm(key: string) {
+		const root = this.content.locator(`glossary-term[key="${key}"]`);
+		return {
+			root,
+			trigger: root.getByRole('button'),
+			popover: root.getByRole('dialog')
+		};
+	}
+
+	/**
+	 * 記事本文中のリンクカード（<link-card>）
+	 */
+	linkCard(slug: string): Locator {
+		return this.content.locator(`link-card[slug="${slug}"]`).getByRole('link');
+	}
+
+	async toggleFavorite() {
+		await this.favoriteButton.click();
 	}
 }

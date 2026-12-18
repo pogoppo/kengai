@@ -1,25 +1,25 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class DictionaryPage extends BasePage {
 	readonly heading: Locator;
-	readonly breadcrumbs: Locator;
 	readonly categoryLinks: Locator;
-	readonly termItems: Locator;
+	readonly terms: Locator;
+	readonly termLabels: Locator;
 
 	constructor(page: Page) {
 		super(page);
-		this.heading = page.locator('h1');
-		this.breadcrumbs = page.locator('.breadcrumbs');
+		this.heading = page.getByRole('heading', { level: 1 });
 		this.categoryLinks = page.locator('.category-list a');
-		this.termItems = page.locator('.term-item');
+		this.terms = page.locator('.term-item');
+		this.termLabels = this.terms.getByRole('heading', { level: 2 });
 	}
 
-	getCategoryLink(category: string): Locator {
-		return this.page.locator(`.category-list a[href$="/dictionary/${category}"]`);
+	categoryLink(category: string): Locator {
+		return this.page.locator(`.category-list a[href="/dictionary/${category}"]`);
 	}
 
-	getTermItem(key: string): Locator {
-		return this.page.locator(`#${key}.term-item`);
+	term(key: string): Locator {
+		return this.page.locator(`.term-item#${key}`);
 	}
 }

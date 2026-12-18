@@ -1,38 +1,80 @@
 import { test, expect } from '@playwright/test';
 import { SearchPage } from '../pages/SearchPage';
+import { HomePage } from '../pages/HomePage';
+import { MOCK_ARTICLES } from '../fixtures/test-data';
 
-test.describe('検索機能', () => {
-	test('検索ページで再検索できること', async ({ page }) => {
-		const searchPage = new SearchPage(page);
-		// 初期検索
-		await searchPage.gotoSearch('記事タイトル1');
+test.describe('検索ページ', () => {
+	test('クエリパラメータの検索結果が表示される', async ({ page }) => {
+		const search = new SearchPage(page);
+		await search.gotoSearch(MOCK_ARTICLES.example.title);
 
-		await expect(searchPage.resultsHeading).toContainText('記事タイトル1');
-		await expect(searchPage.articleItems.first()).toBeVisible();
-
-		// 別のキーワードで再検索
-		await searchPage.search('記事タイトル2');
-
-		// URLと結果が更新されること
-		await expect(page).toHaveURL(/search\?q=/);
-		await expect(searchPage.resultsHeading).toContainText('記事タイトル2');
-		await expect(searchPage.articleItems.first()).toBeVisible();
+		await expect(search.resultHeading).toContainText(MOCK_ARTICLES.example.title);
+		await expect(search.searchInput).toHaveValue(MOCK_ARTICLES.example.title);
+		await expect(search.articles.link(MOCK_ARTICLES.example.title)).toBeVisible();
 	});
 
-	test('該当なしの場合メッセージが表示されること', async ({ page }) => {
-		const searchPage = new SearchPage(page);
-		await searchPage.gotoSearch('存在しないキーワードXYZ');
+	test('検索ページで再検索できる', async ({ page }) => {
+		const search = new SearchPage(page);
+		await search.gotoSearch(MOCK_ARTICLES.example.title);
 
-		await expect(searchPage.noArticlesMessage).toBeVisible();
-		await expect(searchPage.articleItems).toHaveCount(0);
+		await search.search(MOCK_ARTICLES.example2.title);
+
+		await expect(page).toHaveURL(`/search?q=${encodeURIComponent(MOCK_ARTICLES.example2.title)}`);
+		await expect(search.resultHeading).toContainText(MOCK_ARTICLES.example2.title);
+		await expect(search.articles.link(MOCK_ARTICLES.example2.title)).toBeVisible();
 	});
 
-	test('クエリパラメータなしでアクセスした場合', async ({ page }) => {
-		const searchPage = new SearchPage(page);
-		await searchPage.gotoSearch();
+	test('#から始まるキーワードでタグ検索できる', async ({ page }) => {
+		const search = new SearchPage(page);
+		await search.gotoSearch('#タグ2');
 
-		// 検索結果0件の表示になる
-		await expect(searchPage.queryEmptyMessage).toBeVisible();
-		await expect(searchPage.articleItems).toHaveCount(0);
+		// タグ2が付いているのは記事タイトル1のみ
+		await expect(search.articles.link(MOCK_ARTICLES.example.title)).toBeVisible();
+		await expect(search.articles.link(MOCK_ARTICLES.example2.title)).toHaveCount(0);
+	});
+
+	test('該当する記事がない場合はメッセージが表示される', async ({ page }) => {
+		const search = new SearchPage(page);
+		await search.gotoSearch('存在しないキーワードXYZ');
+
+		await expect(search.resultHeading).toContainText('検索結果 0 件');
+		await expect(search.articles.emptyMessage).toBeVisible();
+		await expect(search.articles.items).toHaveCount(0);
+	});
+
+	test('クエリパラメータがない場合はキーワードの入力を促す', async ({ page }) => {
+		const search = new SearchPage(page);
+		await search.gotoSearch();
+
+		await expect(search.queryEmptyMessage).toBeVisible();
+		await expect(search.articles.items).toHaveCount(0);
+	});
+});
+
+test.describe('検索モーダル', () => {
+	test('グローバルナビゲーションから検索モーダルを開いて検索できる', async ({ page }) => {
+		const home = new HomePage(page);
+		const search = new SearchPage(page);
+		await home.goto('/');
+
+		await home.openSearchModal();
+		await expect(home.modal.getByRole('searchbox')).toBeFocused();
+
+		await home.modal.getByRole('searchbox').fill(MOCK_ARTICLES.example.title);
+		await home.modal.getByRole('searchbox').press('Enter');
+
+		await expect(page).toHaveURL(`/search?q=${encodeURIComponent(MOCK_ARTICLES.example.title)}`);
+		await expect(home.modal).toBeHidden();
+		await expect(search.articles.link(MOCK_ARTICLES.example.title)).toBeVisible();
+	});
+
+	test('閉じるボタンで検索モーダルを閉じられる', async ({ page }) => {
+		const home = new HomePage(page);
+		await home.goto('/');
+
+		await home.openSearchModal();
+		await home.modal.getByRole('button', { name: '閉じる' }).click();
+
+		await expect(home.modal).toBeHidden();
 	});
 });

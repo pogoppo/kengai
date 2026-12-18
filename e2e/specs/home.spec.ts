@@ -1,37 +1,51 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
-import { SearchPage } from '../pages/SearchPage';
+import { MOCK_ARTICLES, MOCK_CATEGORY, MOCK_GROUP } from '../fixtures/test-data';
 
 test.describe('ホームページ', () => {
-	test('重要な要素が表示されること', async ({ page }) => {
-		const homePage = new HomePage(page);
-		await homePage.goto('/');
+	test('タイトル・検索バー・特集・カテゴリが表示される', async ({ page }) => {
+		const home = new HomePage(page);
+		await home.goto('/');
 
-		// タイトル確認
-		await expect(page).toHaveTitle(/KENGAI/); // アプリ名が含まれているか
-
-		// 検索バーの表示確認
-		await expect(homePage.searchInput).toBeVisible();
-
-		// グループリンクが表示されているか
-		await expect(homePage.groupLinks.first()).toBeVisible();
-
-		// カテゴリーチップが表示されているか
-		await expect(homePage.categoryChips.first()).toBeVisible();
+		await expect(page).toHaveTitle(/KENGAI/);
+		await expect(home.searchInput).toBeVisible();
+		await expect(home.featureLink(`/group/${MOCK_GROUP.slug}`)).toContainText(MOCK_GROUP.label);
+		await expect(home.categoryLink(MOCK_CATEGORY.slug)).toContainText(MOCK_CATEGORY.label);
 	});
 
-	test('検索できること', async ({ page }) => {
-		const homePage = new HomePage(page);
-		const searchPage = new SearchPage(page);
+	test('キーワードを入力して検索ページへ遷移できる', async ({ page }) => {
+		const home = new HomePage(page);
+		await home.goto('/');
 
-		await homePage.goto('/');
-		await homePage.search('記事タイトル1');
+		await home.search(MOCK_ARTICLES.example.title);
 
-		// URL遷移確認 (URLエンコードされた文字列を含むか)
-		await expect(page).toHaveURL(/search\?q=/);
+		await expect(page).toHaveURL(`/search?q=${encodeURIComponent(MOCK_ARTICLES.example.title)}`);
+	});
 
-		// 検索結果が表示されること
-		await expect(searchPage.resultsHeading).toContainText('記事タイトル1');
-		await expect(searchPage.articleItems.first()).toBeVisible();
+	test('空のキーワードでは検索しない', async ({ page }) => {
+		const home = new HomePage(page);
+		await home.goto('/');
+
+		await home.search('   ');
+
+		await expect(page).toHaveURL('/');
+	});
+
+	test('特集からグループページへ遷移できる', async ({ page }) => {
+		const home = new HomePage(page);
+		await home.goto('/');
+
+		await home.featureLink(`/group/${MOCK_GROUP.slug}`).click();
+
+		await expect(page).toHaveURL(`/group/${MOCK_GROUP.slug}`);
+	});
+
+	test('カテゴリからカテゴリページへ遷移できる', async ({ page }) => {
+		const home = new HomePage(page);
+		await home.goto('/');
+
+		await home.categoryLink(MOCK_CATEGORY.slug).click();
+
+		await expect(page).toHaveURL(`/category/${MOCK_CATEGORY.slug}`);
 	});
 });

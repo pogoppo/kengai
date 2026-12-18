@@ -1,183 +1,97 @@
 import { test, expect } from '@playwright/test';
 import { OfflinePage } from '../pages/OfflinePage';
 import { HomePage } from '../pages/HomePage';
+import { ArticlePage } from '../pages/ArticlePage';
+import { MOCK_ARTICLES } from '../fixtures/test-data';
 
+// テストごとにブラウザコンテキストが分かれるため、Service Workerとキャッシュは各テストで初期状態になる
 test.describe('オフライン機能', () => {
-	test.beforeEach(async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-		// 各テストの前にService Workerとキャッシュをクリア
-		await page.goto('/');
-		await offlinePage.clearServiceWorkerAndCache();
+	test.describe('未インストール時', () => {
+		test('オンラインではインストールボタンが表示される', async ({ page }) => {
+			const offline = new OfflinePage(page);
+			await offline.goto('/');
+
+			await expect(offline.installButton).toBeVisible();
+			await expect(offline.message).toHaveCount(0);
+		});
+
+		test('オフラインになるとインストールできない旨が表示される', async ({ page }) => {
+			const offline = new OfflinePage(page);
+			await offline.goto('/');
+
+			await offline.setOffline(true);
+
+			await expect(offline.message).toHaveAttribute('data-state', 'not-installed');
+			await expect(offline.message).toContainText('オンラインでの設定が必要');
+			await expect(offline.installButton).toHaveCount(0);
+
+			await offline.setOffline(false);
+
+			await expect(offline.installButton).toBeVisible();
+		});
 	});
 
-	test.afterEach(async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-		// テスト後もクリーンアップ
-		await offlinePage.clearServiceWorkerAndCache();
-	});
+	test.describe('インストール後', () => {
+		test.beforeEach(async ({ page }) => {
+			const offline = new OfflinePage(page);
+			await offline.goto('/');
+			await offline.installServiceWorker();
+		});
 
-	test('Service Workerのインストールができること', async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-		await offlinePage.goto('/');
+		test('Service Workerが有効になり、ファイルがキャッシュされる', async ({ page }) => {
+			const offline = new OfflinePage(page);
 
-		// インストールボタンが表示されている
-		await expect(offlinePage.installButton).toBeVisible();
+			await expect(offline.message).toContainText('オフライン利用が有効');
+			expect(await offline.isServiceWorkerActive()).toBe(true);
+			expect(await offline.cachedUrlCount()).toBeGreaterThan(0);
+		});
 
-		// インストールボタンをクリック
-		await offlinePage.installServiceWorker();
+		test('オフライン/オンラインの切り替えに応じて表示が変わる', async ({ page }) => {
+			const offline = new OfflinePage(page);
 
-		// Service Workerが登録されている
-		const isRegistered = await offlinePage.isServiceWorkerRegistered();
-		expect(isRegistered).toBe(true);
+			await offline.setOffline(true);
+			await expect(offline.message).toHaveAttribute('data-state', 'offline');
+			await expect(offline.message).toContainText('オフラインで利用中');
 
-		// アクティブな状態になっている
-		const isActive = await offlinePage.isServiceWorkerActive();
-		expect(isActive).toBe(true);
+			await offline.setOffline(false);
+			await expect(offline.message).toHaveAttribute('data-state', 'installed');
+			await expect(offline.message).toContainText('オフライン利用が有効');
+		});
 
-		// メッセージが変更される
-		await expect(offlinePage.offlineMessage).toContainText('オフライン利用が有効');
-	});
+		test('オフラインでもトップページを再読み込みできる', async ({ page }) => {
+			const offline = new OfflinePage(page);
+			const home = new HomePage(page);
 
-	test('Service Workerインストール後、ファイルがキャッシュされること', async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-		await offlinePage.goto('/');
+			await offline.setOffline(true);
+			await page.reload();
+			await home.waitForHydration();
 
-		// Service Workerをインストール
-		await offlinePage.installServiceWorker();
+			await expect(home.searchInput).toBeVisible();
+			await expect(offline.message).toContainText('オフラインで利用中');
+		});
 
-		// キャッシュにファイルが存在する
-		const hasCached = await offlinePage.hasCachedFiles();
-		expect(hasCached).toBe(true);
-	});
+		test('オフラインでも記事ページを表示できる', async ({ page }) => {
+			const offline = new OfflinePage(page);
+			const articlePage = new ArticlePage(page);
 
-	test('オンライン時にインストールボタンが表示されること', async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-		await offlinePage.goto('/');
+			await offline.setOffline(true);
+			await articlePage.goto(MOCK_ARTICLES.example.path);
 
-		// オンライン状態を確保
-		await offlinePage.goOnline();
+			await expect(articlePage.title).toHaveText(MOCK_ARTICLES.example.title);
+			await expect(offline.message).toContainText('オフラインで利用中');
+		});
 
-		// インストールボタンが表示される
-		await expect(offlinePage.installButton).toBeVisible();
+		test('キャッシュされていないページはオフラインで表示できない', async ({ page }) => {
+			const offline = new OfflinePage(page);
+			const uncachedPath = '/article/nonexistent/article';
 
-		// 警告メッセージは表示されない
-		await expect(offlinePage.offlineMessage).not.toBeVisible();
-	});
+			// オンラインではキャッシュにないリクエストがネットワークに流れ、404が返る
+			const response = await page.goto(uncachedPath);
+			expect(response?.status()).toBe(404);
 
-	test('オフライン時に警告メッセージが表示されること', async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-
-		// オフライン状態でページを読み込む
-		await offlinePage.goOffline();
-
-		// オフライン状態で新規にページを開く（エラーを許容）
-		try {
-			await offlinePage.goto('/');
-		} catch {
-			// ネットワークエラーは期待される動作
-		}
-
-		// オンラインに戻してページを読み込む
-		await offlinePage.goOnline();
-		await offlinePage.goto('/');
-
-		// この時点ではインストールボタンが表示される
-		await expect(offlinePage.installButton).toBeVisible();
-
-		// 再度オフラインに切り替え
-		await offlinePage.goOffline();
-
-		// メッセージが更新される（イベントリスナーが動作）
-		await expect(offlinePage.offlineMessage).toBeVisible();
-		await expect(offlinePage.offlineMessage).toContainText('オンラインでの設定が必要');
-
-		// インストールボタンは表示されない
-		await expect(offlinePage.installButton).not.toBeVisible();
-	});
-
-	test('Service Workerインストール後、オフラインでもページが表示されること', async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-		const homePage = new HomePage(page);
-
-		// オンラインでService Workerをインストール
-		await offlinePage.goto('/');
-		await offlinePage.installServiceWorker();
-
-		// オフラインに切り替え
-		await offlinePage.goOffline();
-
-		// ページをリロード
-		await page.reload();
-
-		// ページが正常に表示される
-		await expect(homePage.searchInput).toBeVisible();
-
-		// オフライン利用中のメッセージが表示される
-		await expect(offlinePage.offlineMessage).toContainText('オフラインで利用中');
-	});
-
-	test('Service Workerインストール後、オフラインで記事ページにアクセスできること', async ({
-		page
-	}) => {
-		const offlinePage = new OfflinePage(page);
-
-		// オンラインでService Workerをインストール
-		await offlinePage.goto('/');
-		await offlinePage.installServiceWorker();
-
-		// オフラインに切り替え
-		await offlinePage.goOffline();
-
-		// 記事ページにアクセス
-		await page.goto('/article/_mock/example');
-
-		// ページが表示されること
-		await expect(page.locator('article')).toBeVisible();
-
-		// オフライン利用中のメッセージが表示される
-		await expect(offlinePage.offlineMessage).toContainText('オフラインで利用中');
-	});
-
-	test('オフラインからオンラインに戻った時、メッセージが更新されること', async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-
-		// Service Workerをインストール
-		await offlinePage.goto('/');
-		await offlinePage.installServiceWorker();
-
-		// オフライン利用が有効のメッセージを確認
-		await expect(offlinePage.offlineMessage).toContainText('オフライン利用が有効');
-
-		// オフラインに切り替え
-		await offlinePage.goOffline();
-
-		// オフライン利用中のメッセージに変わる（イベントリスナーが動作）
-		await expect(offlinePage.offlineMessage).toContainText('オフラインで利用中');
-
-		// オンラインに戻す
-		await offlinePage.goOnline();
-
-		// メッセージが更新される（イベントリスナーが動作）
-		await expect(offlinePage.offlineMessage).toContainText('オフライン利用が有効');
-	});
-
-	test('キャッシュされていないページはオフラインで表示できないこと', async ({ page }) => {
-		const offlinePage = new OfflinePage(page);
-
-		// Service Workerをインストール
-		await offlinePage.goto('/');
-		await offlinePage.installServiceWorker();
-
-		const uncachedPath = '/article/nonexistent/article';
-
-		// オンラインではキャッシュにないリクエストがネットワークに流れ、404が返る
-		const response = await page.goto(uncachedPath);
-		expect(response?.status()).toBe(404);
-
-		// オフラインに切り替え
-		await offlinePage.goOffline();
-
-		// オフラインではネットワークに到達できず、遷移自体が失敗する
-		await expect(page.goto(uncachedPath, { timeout: 5000 })).rejects.toThrow(/net::ERR_FAILED/);
+			// オフラインではネットワークに到達できず、遷移自体が失敗する
+			await offline.setOffline(true);
+			await expect(page.goto(uncachedPath, { timeout: 5_000 })).rejects.toThrow(/net::ERR_FAILED/);
+		});
 	});
 });

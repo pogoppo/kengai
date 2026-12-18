@@ -1,198 +1,156 @@
 import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
+import { ArticlePage } from '../pages/ArticlePage';
 import { FavoritePage } from '../pages/FavoritePage';
+import { MOCK_ARTICLES } from '../fixtures/test-data';
 
-test.describe('お気に入り機能', () => {
-	test.beforeEach(async ({ page }) => {
-		// 各テストの前にlocalStorageをクリアしてページをリロード
-		await page.goto('/');
-		await page.evaluate(() => localStorage.clear());
+const { example, example2 } = MOCK_ARTICLES;
+
+test.describe('記事ページのお気に入りボタン', () => {
+	test('お気に入りに登録するとボタンが押下状態になり、トーストが表示される', async ({ page }) => {
+		const articlePage = new ArticlePage(page);
+		await articlePage.goto(example.path);
+		await expect(articlePage.favoriteButton).toHaveAttribute('aria-pressed', 'false');
+
+		await articlePage.toggleFavorite();
+
+		await expect(articlePage.favoriteButton).toHaveAttribute('aria-pressed', 'true');
+		await expect(articlePage.toast).toHaveText('お気に入りに追加しました');
+	});
+
+	test('登録状態はリロード後も保持される', async ({ page }) => {
+		const articlePage = new ArticlePage(page);
+		await articlePage.goto(example.path);
+		await articlePage.toggleFavorite();
+		await expect(articlePage.favoriteButton).toHaveAttribute('aria-pressed', 'true');
+
 		await page.reload();
+		await articlePage.waitForHydration();
+
+		await expect(articlePage.favoriteButton).toHaveAttribute('aria-pressed', 'true');
 	});
 
-	test('記事をお気に入りに追加してお気に入りページで確認できる', async ({ page }) => {
-		const homePage = new HomePage(page);
-		const favoritePage = new FavoritePage(page);
+	test('もう一度押すと登録を解除できる', async ({ page }) => {
+		const articlePage = new ArticlePage(page);
+		await articlePage.goto(example.path);
+		await articlePage.toggleFavorite();
+		await expect(articlePage.favoriteButton).toHaveAttribute('aria-pressed', 'true');
 
-		// 1. トップページへアクセス
-		await homePage.goto('/');
+		await articlePage.toggleFavorite();
 
-		// 2. 記事詳細ページに遷移（開発用のモック記事を使用）
-		await page.goto('/article/_mock/example');
-
-		// 3. お気に入り追加ボタンをクリック
-		const favoriteButton = page.getByRole('button', { name: /お気に入り/ });
-		await expect(favoriteButton).toBeVisible();
-		await favoriteButton.click();
-
-		// 4. お気に入りページに遷移
-		await page.goto('/favorite');
-
-		// 5. お気に入りに追加した記事が表示されることを確認
-		const articleLink = favoritePage.getArticleBySlug('_mock/example');
-		await expect(articleLink).toBeVisible();
+		await expect(articlePage.favoriteButton).toHaveAttribute('aria-pressed', 'false');
+		await expect(articlePage.toast.last()).toHaveText('お気に入りから削除しました');
 	});
 
-	test('グローバルナビゲーションからお気に入りページに遷移できる', async ({ page }) => {
-		await page.goto('/');
+	test('トーストは閉じるボタンで閉じられる', async ({ page }) => {
+		const articlePage = new ArticlePage(page);
+		await articlePage.goto(example.path);
+		await articlePage.toggleFavorite();
+		await expect(articlePage.toast).toBeVisible();
 
-		// お気に入りリンクをクリック
-		const favoriteNavLink = page.getByRole('link', { name: /お気に入り/ });
-		await expect(favoriteNavLink).toBeVisible();
-		await favoriteNavLink.click();
+		await articlePage.toast.getByRole('button', { name: '閉じる' }).click();
 
-		// お気に入りページに遷移したことを確認
-		await expect(page).toHaveURL(/\/favorite/);
+		await expect(articlePage.toast).toHaveCount(0);
 	});
 
-	test('お気に入りページで編集モードに切り替えられる', async ({ page }) => {
-		const favoritePage = new FavoritePage(page);
+	test('記事ページ以外にはお気に入りボタンが表示されない', async ({ page }) => {
+		const articlePage = new ArticlePage(page);
+		await articlePage.goto('/');
 
-		// 事前にお気に入りを追加
-		await page.goto('/article/_mock/example');
-		const favoriteButton = page.getByRole('button', { name: /お気に入り/ });
-		await favoriteButton.click();
+		await expect(articlePage.searchButton).toBeVisible();
+		await expect(articlePage.favoriteButton).toHaveCount(0);
+	});
+});
 
-		// お気に入りページへ
-		await favoritePage.goto('/favorite');
+test.describe('お気に入りページ', () => {
+	test('記事ページで登録した記事が一覧に表示される', async ({ page }) => {
+		const articlePage = new ArticlePage(page);
+		const favorite = new FavoritePage(page);
+		await articlePage.goto(example.path);
+		await articlePage.toggleFavorite();
+		await expect(articlePage.favoriteButton).toHaveAttribute('aria-pressed', 'true');
 
-		// 編集ボタンをクリック
-		await favoritePage.clickEdit();
+		await favorite.navigationLink('お気に入り').click();
 
-		// チェックボックスが表示されることを確認
-		await expect(favoritePage.articleCheckboxes.first()).toBeVisible();
-
-		// 削除ボタンが表示されることを確認（ただし無効状態）
-		await expect(favoritePage.deleteButton).toBeVisible();
-		await expect(favoritePage.deleteButton).toBeDisabled();
+		await expect(page).toHaveURL('/favorite');
+		await expect(favorite.articles.titles).toHaveText([example.title]);
 	});
 
-	test('お気に入りから記事を削除できる', async ({ page }) => {
-		const favoritePage = new FavoritePage(page);
+	test('未登録の場合は空のメッセージが表示され、編集ボタンは無効', async ({ page }) => {
+		const favorite = new FavoritePage(page);
+		await favorite.goto('/favorite');
 
-		// 事前に2つの記事をお気に入りに追加
-		await page.goto('/article/_mock/example');
-		const favoriteButton1 = page.getByRole('button', { name: /お気に入り/ });
-		await favoriteButton1.click();
-		await expect(favoriteButton1).toHaveAttribute('data-highlight', 'true');
-
-		await page.goto('/article/_mock/example2');
-		const favoriteButton2 = page.getByRole('button', { name: /お気に入り/ });
-		await favoriteButton2.click();
-		await expect(favoriteButton2).toHaveAttribute('data-highlight', 'true');
-
-		// お気に入りページへ
-		await favoritePage.goto('/favorite');
-
-		// 記事が読み込まれるまで待機
-		await expect(favoritePage.articles.first()).toBeVisible();
-
-		// 初期状態で2つの記事があることを確認
-		const initialCount = await favoritePage.getArticleCount();
-		expect(initialCount).toBeGreaterThanOrEqual(2);
-
-		// 編集モードに切り替え
-		await favoritePage.clickEdit();
-
-		// 最初の記事をチェック
-		await favoritePage.checkArticle(0);
-
-		// 削除ボタンが有効になることを確認
-		await expect(favoritePage.deleteButton).toBeEnabled();
-
-		// 確認ダイアログのハンドリング
-		page.on('dialog', async (dialog) => {
-			expect(dialog.type()).toBe('confirm');
-			await dialog.accept();
-		});
-
-		// 削除を実行
-		await favoritePage.clickDelete();
-
-		// 記事が減っていることを確認（少し待機してDOMが更新されるのを待つ）
-		await page.waitForTimeout(500);
-		const finalCount = await favoritePage.getArticleCount();
-		expect(finalCount).toBeLessThan(initialCount);
+		await expect(favorite.emptyMessage).toBeVisible();
+		await expect(favorite.editButton).toBeDisabled();
 	});
 
-	test('お気に入りに登録済みの記事ではボタンがハイライト表示される', async ({ page }) => {
-		// 記事をお気に入りに追加
-		await page.goto('/article/_mock/example');
-		const favoriteButton = page.getByRole('button', { name: /お気に入り/ });
-		await favoriteButton.click();
+	test('編集モードではチェックボックスが表示され、未選択の間は削除ボタンが無効', async ({
+		page
+	}) => {
+		const favorite = new FavoritePage(page);
+		await favorite.gotoWithFavorites([example.key, example2.key]);
+		await expect(favorite.checkbox(example.title)).toHaveCount(0);
 
-		// ページをリロードして状態を確認
-		await page.reload();
+		await favorite.editButton.click();
 
-		// ボタンがハイライト表示されていることを確認
-		await expect(favoriteButton).toHaveAttribute('data-highlight', 'true');
+		await expect(favorite.editButton).toHaveText('キャンセル');
+		await expect(favorite.checkbox(example.title)).toBeVisible();
+		await expect(favorite.deleteButton).toBeDisabled();
+
+		await favorite.checkbox(example.title).check();
+		await expect(favorite.deleteButton).toBeEnabled();
 	});
 
-	test('お気に入りボタンを再度クリックすると登録解除される', async ({ page }) => {
-		// 記事をお気に入りに追加
-		await page.goto('/article/_mock/example');
-		const favoriteButton = page.getByRole('button', { name: /お気に入り/ });
-		await favoriteButton.click();
+	test('キャンセルすると選択が解除され編集モードを抜ける', async ({ page }) => {
+		const favorite = new FavoritePage(page);
+		await favorite.gotoWithFavorites([example.key, example2.key]);
+		await favorite.editButton.click();
+		await favorite.checkbox(example.title).check();
 
-		// ハイライト表示を確認
-		await expect(favoriteButton).toHaveAttribute('data-highlight', 'true');
+		await favorite.editButton.click();
 
-		// もう一度クリックして解除
-		await favoriteButton.click();
-
-		// ハイライトが解除されることを確認
-		await expect(favoriteButton).toHaveAttribute('data-highlight', 'false');
-
-		// お気に入りページで記事がないことを確認
-		await page.goto('/favorite');
-		const articleLink = page.locator('[href*="/article/_mock/example"]');
-		await expect(articleLink).not.toBeVisible();
+		await expect(favorite.editButton).toHaveText('編集');
+		await expect(favorite.deleteButton).toBeHidden();
+		await expect(favorite.articles.items).toHaveCount(2);
 	});
 
-	test('複数の記事をお気に入りに追加して一括削除できる', async ({ page }) => {
-		const favoritePage = new FavoritePage(page);
+	test('選択した記事を削除できる', async ({ page }) => {
+		const favorite = new FavoritePage(page);
+		await favorite.gotoWithFavorites([example.key, example2.key]);
+		await favorite.editButton.click();
+		await favorite.checkbox(example.title).check();
 
-		// 2つの記事をお気に入りに追加
-		await page.goto(`/article/_mock/example`);
-		const favoriteButton1 = page.getByRole('button', { name: /お気に入り/ });
-		await favoriteButton1.click();
-		await expect(favoriteButton1).toHaveAttribute('data-highlight', 'true');
+		await favorite.deleteChecked({ accept: true });
 
-		await page.goto(`/article/_mock/example2`);
-		const favoriteButton2 = page.getByRole('button', { name: /お気に入り/ });
-		await favoriteButton2.click();
-		await expect(favoriteButton2).toHaveAttribute('data-highlight', 'true');
+		await expect(favorite.articles.titles).toHaveText([example2.title]);
+		await expect(favorite.toast).toHaveText('選択した項目を削除しました');
+		await expect(favorite.editButton).toHaveText('編集');
+		expect(await favorite.storedFavorites()).toEqual([example2.key]);
+	});
 
-		// お気に入りページへ
-		await favoritePage.goto('/favorite');
+	test('すべて削除すると空のメッセージが表示され、編集ボタンが無効になる', async ({ page }) => {
+		const favorite = new FavoritePage(page);
+		await favorite.gotoWithFavorites([example.key, example2.key]);
+		await favorite.editButton.click();
+		await favorite.checkbox(example.title).check();
+		await favorite.checkbox(example2.title).check();
 
-		// 記事が読み込まれるまで待機
-		await expect(favoritePage.articles.first()).toBeVisible();
+		await favorite.deleteChecked({ accept: true });
 
-		// 初期状態で2つの記事があることを確認
-		const initialCount = await favoritePage.getArticleCount();
-		expect(initialCount).toBe(2);
+		await expect(favorite.emptyMessage).toBeVisible();
+		await expect(favorite.editButton).toBeDisabled();
+		expect(await favorite.storedFavorites()).toEqual([]);
+	});
 
-		// 編集モードに切り替え
-		await favoritePage.clickEdit();
+	test('確認ダイアログでキャンセルすると削除されない', async ({ page }) => {
+		const favorite = new FavoritePage(page);
+		await favorite.gotoWithFavorites([example.key, example2.key]);
+		await favorite.editButton.click();
+		await favorite.checkbox(example.title).check();
 
-		// 記事をチェック
-		await favoritePage.checkArticle(0);
-		await favoritePage.checkArticle(1);
+		await favorite.deleteChecked({ accept: false });
 
-		// 確認ダイアログのハンドリング
-		page.on('dialog', async (dialog) => {
-			await dialog.accept();
-		});
-
-		// 削除を実行
-		await favoritePage.clickDelete();
-
-		// 削除後、記事が残っていないことを確認
-		const finalCount = await favoritePage.getArticleCount();
-		expect(finalCount).toBe(0);
-
-		// 編集ボタンが無効になっていることを確認
-		await expect(favoritePage.editButton).toBeDisabled();
+		await expect(favorite.articles.items).toHaveCount(2);
+		await expect(favorite.checkbox(example.title)).toBeChecked();
+		expect(await favorite.storedFavorites()).toEqual([example.key, example2.key]);
 	});
 });

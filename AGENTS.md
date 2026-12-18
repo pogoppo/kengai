@@ -25,6 +25,10 @@ Two separate test projects configured in [vite.config.ts](vite.config.ts):
 2. **Server tests** (`.{test,spec}.{js,ts}`): Node environment
    - Example: [src/demo.spec.ts](src/demo.spec.ts)
 3. **E2E tests**: Playwright in [e2e/](e2e/) directory
+   - `e2e/specs/`: one spec per page/feature; `e2e/pages/`: Page Objects (shared layout parts live in `BasePage`)
+   - Depend only on the `_mock` dev data, defined in [e2e/fixtures/test-data.ts](e2e/fixtures/test-data.ts), so real article changes don't break tests
+   - Navigate with `BasePage.goto()`, which waits for hydration; prefer role/accessible-name locators and avoid `waitForTimeout`
+   - Tests start as a returning visitor (see `storageState` in [playwright.config.ts](playwright.config.ts)) to suppress the first-visit popover
 
 Run tests with:
 

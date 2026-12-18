@@ -1,23 +1,22 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class FaqPage extends BasePage {
-	readonly headings: Locator;
-	readonly accordionItems: Locator;
+	readonly sectionHeadings: Locator;
+	readonly items: Locator;
 
 	constructor(page: Page) {
 		super(page);
-		this.headings = page.locator('h2');
-		this.accordionItems = page.locator('.accordion-item');
+		this.sectionHeadings = page.getByRole('main').getByRole('heading', { level: 2 });
+		this.items = page.locator('details.accordion-item');
 	}
 
-	getAccordionItemById(id: string): Locator {
-		return this.page.locator(`#${id}.accordion-item`);
-	}
-
-	async toggleAccordion(index: number) {
-		const item = this.accordionItems.nth(index);
-		const summary = item.locator('summary');
-		await summary.click();
+	item(id: string) {
+		const root = this.page.locator(`details#${id}`);
+		return {
+			root,
+			summary: root.locator('summary'),
+			content: root.locator('.item-content')
+		};
 	}
 }

@@ -1,43 +1,56 @@
-import { type Page, type Locator } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { BasePage } from './BasePage';
+import { ArticleListSection } from './ArticleListSection';
+import { STORAGE_KEYS } from '../fixtures/test-data';
 
 export class FavoritePage extends BasePage {
-	readonly pageTitle: Locator;
 	readonly editButton: Locator;
 	readonly deleteButton: Locator;
-	readonly articleList: Locator;
-	readonly articles: Locator;
-	readonly articleCheckboxes: Locator;
+	readonly emptyMessage: Locator;
+	readonly articles: ArticleListSection;
 
 	constructor(page: Page) {
 		super(page);
-		this.pageTitle = page.locator('h2');
-		this.editButton = page.getByRole('button', { name: /編集|キャンセル/ });
-		this.deleteButton = page.getByRole('button', { name: /削除/ });
-		this.articleList = page.locator('.article-list');
-		this.articles = this.articleList.locator('> li');
-		this.articleCheckboxes = page.locator('input[type="checkbox"]');
+		const main = page.getByRole('main');
+		this.editButton = main.getByRole('button', { name: /^(編集|キャンセル)$/ });
+		this.deleteButton = main.getByRole('button', { name: '選択した項目を削除する' });
+		this.emptyMessage = main.getByText('登録された記事はありません。');
+		this.articles = new ArticleListSection(main);
 	}
 
-	async clickEdit() {
-		await this.editButton.click();
+	/**
+	 * お気に入りを登録済みの状態にしてからお気に入りページを開く
+	 */
+	async gotoWithFavorites(keys: string[]) {
+		await this.page.goto('/');
+		await this.page.evaluate(([storageKey, value]) => localStorage.setItem(storageKey, value), [
+			STORAGE_KEYS.favorites,
+			JSON.stringify(keys)
+		] as const);
+		await this.goto('/favorite');
+		await expect(this.articles.items).toHaveCount(keys.length);
 	}
 
-	async checkArticle(index: number) {
-		// チェックボックスのラベル要素をクリックすることで、視覚要素による干渉を回避
-		await this.page.locator('.checkbox-basic').nth(index).click({ force: true });
+	checkbox(title: string): Locator {
+		return this.articles.root.getByRole('checkbox', { name: title });
 	}
 
-	async clickDelete() {
+	/**
+	 * 選択した記事を削除する。確認ダイアログには accept の値で応答する
+	 */
+	async deleteChecked({ accept }: { accept: boolean }) {
+		this.page.once('dialog', async (dialog) => {
+			expect(dialog.type()).toBe('confirm');
+			expect(dialog.message()).toBe('選択した項目を削除しますか？');
+			await (accept ? dialog.accept() : dialog.dismiss());
+		});
 		await this.deleteButton.click();
 	}
 
-	async getArticleCount() {
-		const articles = await this.articleList.locator('> li').count();
-		return articles;
-	}
-
-	getArticleBySlug(slug: string): Locator {
-		return this.page.locator(`[href*="/article/${slug}"]`);
+	async storedFavorites(): Promise<string[]> {
+		return this.page.evaluate(
+			(storageKey) => JSON.parse(localStorage.getItem(storageKey) ?? '[]'),
+			STORAGE_KEYS.favorites
+		);
 	}
 }

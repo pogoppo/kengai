@@ -1,34 +1,31 @@
-import { type Page, type Locator } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class HomePage extends BasePage {
 	readonly searchInput: Locator;
-	readonly searchButton: Locator;
-	readonly groupLinks: Locator;
-	readonly categoryChips: Locator;
+	readonly searchSubmitButton: Locator;
+	readonly featureLinks: Locator;
+	readonly categoryLinks: Locator;
 
 	constructor(page: Page) {
 		super(page);
-		this.searchInput = page.locator('input[type="search"]');
-		this.searchButton = page.locator('.search-button');
-		this.groupLinks = page.locator('.features a[href*="/group/"]');
-		this.categoryChips = page.locator('.categories a');
+		const main = page.getByRole('main');
+		this.searchInput = main.getByRole('searchbox', { name: '検索キーワード' });
+		this.searchSubmitButton = main.getByRole('button', { name: '検索', exact: true });
+		this.featureLinks = page.locator('.features a');
+		this.categoryLinks = page.locator('.categories a');
 	}
 
 	async search(query: string) {
 		await this.searchInput.fill(query);
-		await this.searchButton.click();
+		await this.searchSubmitButton.click();
 	}
 
-	async clickGroup(index: number) {
-		await this.groupLinks.nth(index).click();
+	featureLink(href: string): Locator {
+		return this.page.locator(`.features a[href="${href}"]`);
 	}
 
-	async clickGroupBySlug(slug: string) {
-		await this.page.locator(`.features a[href*="/group/${slug}"]`).click();
-	}
-
-	async clickCategory(index: number) {
-		await this.categoryChips.nth(index).click();
+	categoryLink(slug: string): Locator {
+		return this.page.locator(`.categories a[href="/category/${slug}"]`);
 	}
 }
