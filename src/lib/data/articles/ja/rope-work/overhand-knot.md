@@ -11,8 +11,6 @@ published: true
 止め結びは最も基本的な結びです。  
 単体では信頼性が低く、他の結びの<glossary-term category="rope-work" key="end">末端処理</glossary-term>などに使われます。
 
-※文中の用語はタップすると説明を表示できます。用語の一覧は[ロープワークの用語集](/dictionary/rope-work)を参照してください。
-
 何かに結び付ける際には「[ひと結び](/article/rope-work/half-hitch)」と呼びます。
 
 <link-card category="rope-work" slug="half-hitch"></link-card>
