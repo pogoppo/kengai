@@ -80,6 +80,11 @@
 	"group.rope-work-basic.label": "ロープワーク 基本のキ",
 	"group.rope-work-basic.description": "最初に覚えるロープワーク。",
 
+	"dictionary.page.title": "用語集",
+	"dictionary.page.description": "記事で使われている用語をカテゴリごとにまとめています。",
+	"dictionary.category.page.title": "{label}の用語集",
+	"dictionary.category.page.description": "「{label}」に関する用語の一覧です。",
+
 	"article.date.published": "記事の公開日",
 	"article.date.updated": "更新日"
 }

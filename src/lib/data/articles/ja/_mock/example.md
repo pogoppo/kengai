@@ -92,3 +92,10 @@ greet('World');
 <link-card category="_mock" slug="example"></link-card>
 
 <link-card category="_mock" slug="example2"></link-card>
+
+## 用語Popoverの例
+
+この文章はダミーです。文字の大きさ、量、字間、行間等を確認するために入れています。  
+<glossary-term category="_mock" key="example">開発用用語</glossary-term>と<glossary-term category="_mock" key="example2">開発用用語2</glossary-term>の例です。
+
+存在しない用語は<glossary-term category="_mock" key="non-existent">テキストだけ</glossary-term>が表示されます。

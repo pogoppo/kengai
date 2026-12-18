@@ -4,6 +4,7 @@ import { absoluteUrl } from '#lib/utils/url.js';
 import { categoryLabel } from '#lib/utils/category.js';
 import type { ArticleSummary } from '#lib/types/article.js';
 import type { FaqSection } from '#lib/types/faq.js';
+import type { GlossaryItem } from '#lib/types/dictionary.js';
 
 const DEFAULT_OG_IMAGE = '/images/app/og-default.webp';
 const SITE_LOGO = '/images/app/app-icon-512.webp';
@@ -143,6 +144,38 @@ export function collectionPageSchema({
 				url: absoluteUrl(`/article/${article.category}/${article.slug}`)
 			}))
 		}
+	};
+}
+
+export interface DefinedTermSetSchemaOptions {
+	name: string;
+	description: string;
+	/** 用語一覧ページのパス (例: /dictionary/rope-work) */
+	path: string;
+	terms: GlossaryItem[];
+}
+
+export function definedTermSetSchema({
+	name,
+	description,
+	path,
+	terms
+}: DefinedTermSetSchemaOptions): StructuredData {
+	const url = absoluteUrl(path);
+
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'DefinedTermSet',
+		name,
+		description,
+		url,
+		inLanguage: SITE_LANGUAGE,
+		hasDefinedTerm: terms.map((term) => ({
+			'@type': 'DefinedTerm',
+			name: term.label,
+			description: term.description,
+			url: `${url}#${term.key}`
+		}))
 	};
 }
 

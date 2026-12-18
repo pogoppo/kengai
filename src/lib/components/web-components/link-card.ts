@@ -1,4 +1,5 @@
 import { articleRepository } from '#lib/repositories/article.js';
+import { escapeHtml } from '#lib/utils/html.js';
 
 const style = `
 	:host {
@@ -54,14 +55,6 @@ const style = `
 		}
 	}
 `;
-
-const escapeHtml = (value: string): string =>
-	value
-		.replace(/&/g, '&amp;')
-		.replace(/</g, '&lt;')
-		.replace(/>/g, '&gt;')
-		.replace(/"/g, '&quot;')
-		.replace(/'/g, '&#39;');
 
 export class LinkCard extends HTMLElement {
 	// category・slug属性で指定された記事へのリンクをカードとして表示する

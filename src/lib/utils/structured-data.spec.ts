@@ -3,6 +3,7 @@ import {
 	articleSchema,
 	breadcrumbSchema,
 	collectionPageSchema,
+	definedTermSetSchema,
 	faqSchema,
 	stripHtml
 } from './structured-data';
@@ -126,6 +127,28 @@ describe('collectionPageSchema', () => {
 				position: 1,
 				name: article.title,
 				url: `${SITE_URL}/article/rope-work/bowline-knot`
+			}
+		]);
+	});
+});
+
+describe('definedTermSetSchema', () => {
+	it('用語をDefinedTermとして出力し、URLにキーのアンカーを付ける', () => {
+		const schema = definedTermSetSchema({
+			name: 'ロープワークの用語集',
+			description: '一覧です。',
+			path: '/dictionary/rope-work',
+			terms: [{ key: 'running-end', label: '動端', description: '動かす側の端です。' }]
+		});
+
+		expect(schema['@type']).toBe('DefinedTermSet');
+		expect(schema.url).toBe(`${SITE_URL}/dictionary/rope-work`);
+		expect(schema.hasDefinedTerm).toEqual([
+			{
+				'@type': 'DefinedTerm',
+				name: '動端',
+				description: '動かす側の端です。',
+				url: `${SITE_URL}/dictionary/rope-work#running-end`
 			}
 		]);
 	});

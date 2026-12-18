@@ -1,6 +1,7 @@
 import type { RequestHandler } from './$types';
 import { groups } from '#lib/data/groups/index.js';
 import { articleRepository } from '#lib/repositories/article.js';
+import { dictionaryRepository } from '#lib/repositories/dictionary.js';
 import { absoluteUrl } from '#lib/utils/url.js';
 
 export const prerender = true;
@@ -27,6 +28,10 @@ function createEntries(): SitemapEntry[] {
 	return [
 		{ path: '/', changefreq: 'weekly', priority: '1.0' },
 		{ path: '/faq', changefreq: 'monthly', priority: '0.5' },
+		{ path: '/dictionary', changefreq: 'monthly', priority: '0.5' },
+		...dictionaryRepository.getAllCategories().map((category): SitemapEntry => {
+			return { path: `/dictionary/${category}`, changefreq: 'monthly', priority: '0.5' };
+		}),
 		...groups.map((group): SitemapEntry => {
 			return { path: `/group/${group.slug}`, changefreq: 'weekly', priority: '0.8' };
 		}),
