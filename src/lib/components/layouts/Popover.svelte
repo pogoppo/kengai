@@ -95,7 +95,7 @@
 			left: auto;
 			position-anchor: var(--popover-anchor-name);
 			position-area: block-end;
-			position-visibility: anchors-visible;
+			position-visibility: anchor-visible;
 			translate: none;
 		}
 		popover-box {
