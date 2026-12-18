@@ -1,5 +1,5 @@
 ---
-title: 'ステルス張り (Stealth)'
+title: 'ステルス張り'
 description: '高さが低いため風雨に強く、気密性も高いため保温性に優れています。'
 tags: ['タープ泊', 'フルクローズ', 'ポール数:1本']
 thumbnail: '/images/articles/tarp/stealth/final-side.webp'
