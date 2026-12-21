@@ -1,5 +1,5 @@
 ---
-title: '一重継ぎ結び (Sheet Bend)'
+title: '一重継ぎ結び（Sheet Bend）'
 description: '太さの異なる2本のロープを繋ぐ結びです。'
 tags: ['ロープワーク基礎']
 published: true

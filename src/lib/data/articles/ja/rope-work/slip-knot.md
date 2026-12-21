@@ -1,5 +1,5 @@
 ---
-title: '引き解け結び (Slip Knot)'
+title: '引き解け結び（Slip Knot）'
 description: '動端を引くと簡単にほどける結びです。'
 tags: ['ロープワーク基礎', 'わな結び', 'Noose Knot']
 thumbnail: '/images/articles/rope-work/slip-knot/final.webp'
@@ -15,7 +15,7 @@ published: true
 <figure>
   <img src="/images/articles/rope-work/slip-knot/step1.webp" alt="引き解け結びの手順1" data-aspect-ratio="2/1">
   <figcaption>
-    図のように内側に<glossary-term category="rope-work" key="loop">ループ</glossary-term>を作ります。位置や重ね順に注意してください。
+    図のように内側に<glossary-term category="rope-work" key="loop">ループ</glossary-term>を作ります。位置や重なり順に注意してください。
   </figcaption>
 </figure>
 
@@ -29,7 +29,7 @@ published: true
 
 ![引き解け結びの完成形](/images/articles/rope-work/slip-knot/final.webp)
 
-### わな結び (Noose Knot)
+### わな結び（Noose Knot）
 
 最初の手順で<strong>ループの作り方を逆に変える（動端側でループを作る）</strong>と「わな結び」になります。
 

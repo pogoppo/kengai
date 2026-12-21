@@ -1,5 +1,5 @@
 ---
-title: 'リーンツー (Lean-to)'
+title: 'リーンツー（Lean-to）'
 description: '設営が簡単で、開放感のある張り方です。'
 tags: ['タープ泊', 'オープンタープ', 'ポール不要', 'ポール数:2本']
 thumbnail: '/images/articles/tarp/lean-to/final.webp'
@@ -88,12 +88,12 @@ published: true
 <figure>
   <img src="/images/articles/tarp/lean-to/final3.webp" alt="リッジラインを使ったリーンツーの完成形">
   <figcaption>
-		A5・C5・E5の位置のリッジラインにプルージックコードを<a href="/article/rope-work/prusik-knot">プルージック・ノット</a>で結び、各ループにカラビナで接続します。
+		A5・C5・E5の位置のリッジラインにプルージックコードを<a href="/article/rope-work/prusik-knot">プルージック</a>で結び、各ループにカラビナで接続します。
 		<br/>後方のA1・E1をペグダウンし、プルージックの位置を調整して張りを出します。
 	</figcaption>
 </figure>
 
-プルージックコードはロープを輪にした物です。作り方は[二重テグス結び](/article/rope-work/double-fishermans-knot)を参照してください。  
+プルージックコードはロープを輪にしたものです。作り方は[二重テグス結び](/article/rope-work/double-fishermans-knot)を参照してください。  
 リッジラインの張り方は下記を参照してください。
 
 <link-card category="rope-work" slug="ridgeline"></link-card>

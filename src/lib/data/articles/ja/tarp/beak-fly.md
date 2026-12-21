@@ -1,7 +1,7 @@
 ---
 title: 'ビークフライ'
 description: 'フルクローズとオープンタープの両方の使い方のできる張り方です。'
-tags: ['タープ泊', 'フルクローズ', 'オープンタープ', 'ポール数:1本']
+tags: ['タープ泊', 'フルクローズ', 'オープンタープ', 'ポール数:1本', 'ポール数:2本']
 thumbnail: '/images/articles/tarp/beak-fly/final-open.webp'
 published: true
 ---
@@ -80,11 +80,11 @@ published: true
 
 ### フルクローズ
 
-![ビークフライの完成形(フルクローズ)](/images/articles/tarp/beak-fly/final-closed.webp)
+![ビークフライの完成形（フルクローズ）](/images/articles/tarp/beak-fly/final-closed.webp)
 
 ### オープン
 
-![ビークフライの完成形(オープン)](/images/articles/tarp/beak-fly/final-open.webp)
+![ビークフライの完成形（オープン）](/images/articles/tarp/beak-fly/final-open.webp)
 
 ## おすすめのロープワーク
 

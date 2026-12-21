@@ -1,5 +1,5 @@
 ---
-title: 'オープンタープ (タープの基本的な張り方)'
+title: 'オープンタープ（タープの基本的な張り方）'
 description: '日除け・雨除けとしての、基本的なタープの張り方です。'
 tags: ['オープンタープ', 'ポール数:2本']
 thumbnail: '/images/articles/tarp/open-tarp/final.webp'
@@ -24,7 +24,7 @@ published: true
 | 3.5m × 3.5m    | 190 - 220cm  | 3m 以上          |
 | 4m × 4m        | 200 - 240cm  | 3.5m 以上        |
 
-表のガイロープの長さはポール側(A3・E3)の目安です。四隅のガイロープは1.5m程度でも十分です。  
+表のガイロープの長さはポール側（A3・E3）の目安です。四隅のガイロープは1.5m程度でも十分です。  
 ガイロープは長さを調整できるよう、自在金具を付けるか[自在結び](/article/rope-work/taut-line-hitch)で結んでおくと便利です。
 
 <link-card category="rope-work" slug="taut-line-hitch"></link-card>

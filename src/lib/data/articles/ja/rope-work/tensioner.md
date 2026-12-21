@@ -24,7 +24,7 @@ published: true
 
 ![2つ穴タイプの自在金具の通し方](/images/articles/rope-work/tensioner/style-2hole.webp)
 
-くの字に曲がっている山側を輪の中に向ける事に注意してください。
+くの字に曲がっている山側を輪の中に向けることに注意してください。
 
 ### 3つ穴タイプ
 

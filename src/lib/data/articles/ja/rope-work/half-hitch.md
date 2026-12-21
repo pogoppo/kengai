@@ -1,5 +1,5 @@
 ---
-title: 'ひと結び (Half Hitch)'
+title: 'ひと結び（Half Hitch）'
 description: 'ポールやリングに結び付ける基本的な結びです。'
 tags: ['ロープワーク基礎']
 thumbnail: '/images/articles/rope-work/half-hitch/final.webp'

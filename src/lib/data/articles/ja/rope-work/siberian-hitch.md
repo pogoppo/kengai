@@ -1,5 +1,5 @@
 ---
-title: 'シベリアン・ヒッチ (Siberian Hitch)'
+title: 'シベリアン・ヒッチ（Siberian Hitch）'
 description: '動端を引くと簡単にほどける、歴史ある引き解け結びです。'
 tags: ['キャンプ']
 thumbnail: '/images/articles/rope-work/siberian-hitch/final.webp'
@@ -8,7 +8,7 @@ published: true
 
 ![シベリアン・ヒッチのイメージ](/images/articles/rope-work/siberian-hitch/final.webp)
 
-ポールやリングにすばやく結べる[引き解け結び](/article/rope-work/slip-knot)の一種です。  
+ポールやリングに素早く結べる[引き解け結び](/article/rope-work/slip-knot)の一種です。  
 <glossary-term category="rope-work" key="running-end">動端</glossary-term>を引くだけでほどけるため、タープの設営など、ロープを後で外す場面で便利です。
 
 ## 結び方

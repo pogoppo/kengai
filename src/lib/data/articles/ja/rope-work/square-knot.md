@@ -1,5 +1,5 @@
 ---
-title: '本結び (Square Knot)'
+title: '本結び（Square Knot）'
 description: '2本のロープを結ぶ基本的な結びです。'
 tags: ['ロープワーク基礎', 'キャンプ', '固結び', '真結び']
 thumbnail: '/images/articles/rope-work/square-knot/final.webp'
@@ -39,5 +39,5 @@ published: true
 
 <figure data-variant="warning">
   <img src="/images/articles/rope-work/square-knot/ng.webp" alt="本結びの間違った結び方" data-aspect-ratio="2/1">
-  <figcaption>重ね順を間違えると、ほどけやすい「縦結び」になります。</figcaption>
+  <figcaption>重なり順を間違えると、ほどけやすい「縦結び」になります。</figcaption>
 </figure>

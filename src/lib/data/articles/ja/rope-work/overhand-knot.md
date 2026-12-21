@@ -1,5 +1,5 @@
 ---
-title: '止め結び (Overhand Knot)'
+title: '止め結び（Overhand Knot）'
 description: 'こぶを作る、最も基本的な結びです。'
 tags: ['ロープワーク基礎']
 thumbnail: '/images/articles/rope-work/overhand-knot/final.webp'

@@ -1,5 +1,5 @@
 ---
-title: '固め結び (Constrictor Knot)'
+title: '固め結び（Constrictor Knot）'
 description: '巻き結びに似ていますが、より強固な結びです。'
 tags: ['キャンプ']
 thumbnail: '/images/articles/rope-work/constrictor-knot/final.webp'

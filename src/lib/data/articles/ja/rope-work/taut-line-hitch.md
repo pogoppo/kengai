@@ -1,5 +1,5 @@
 ---
-title: '自在結び (Taut-line Hitch)'
+title: '自在結び（Taut-line Hitch）'
 description: 'テンション（張りの強さ）を自在に調整できる結びです。'
 tags: ['ロープワーク基礎', 'キャンプ', '自在']
 thumbnail: '/images/articles/rope-work/taut-line-hitch/final.webp'
@@ -47,6 +47,6 @@ published: true
 
 ## 調整方法
 
-結び目を上下にスライドする事で調整できます。
+結び目を上下に滑らせることで調整できます。
 
 ![自在結び調整方法のイメージ](/images/articles/rope-work/taut-line-hitch/howto.webp)

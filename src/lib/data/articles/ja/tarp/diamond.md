@@ -1,6 +1,6 @@
 ---
-title: 'ダイヤモンド張り (Diamond)'
-description: 'ポール一本で設営でき、開放感のある張り方です。'
+title: 'ダイヤモンド張り（Diamond）'
+description: 'ポール1本で設営でき、開放感のある張り方です。'
 tags: ['タープ泊', 'オープンタープ', 'ポール数:1本']
 thumbnail: '/images/articles/tarp/diamond/final-front.webp'
 published: true
@@ -8,7 +8,7 @@ published: true
 
 ![ダイヤモンド張りのイメージ](/images/articles/tarp/diamond/final-front.webp)
 
-使用するペグやロープが少なく、短時間で設営できる張り方です。  
+使用するペグやガイロープが少なく、短時間で設営できる張り方です。  
 前方が大きく開いているため開放感がある一方で、側面や前方からの風雨は防ぎにくいデメリットもあります。
 
 ## 必要なもの
@@ -64,10 +64,10 @@ published: true
 
 ### 居住空間を更に広くする
 
-必須では無いですが、タープ中央に張りを出す事で居住空間を更に広くすることができます。
+必須ではないですが、タープ中央に張りを出すことで居住空間を更に広くすることができます。
 
 <figure>
-  <img src="/images/articles/tarp/diamond/additional.webp" alt="居住空間を更に広くする手順1-2">
+  <img src="/images/articles/tarp/diamond/additional.webp" alt="中央に張りを出したダイヤモンド張りを横から見た図">
   <figcaption>
 		C3にガイロープを結び、後方に用意した追加のポールや木などに向かってガイロープを伸ばし、張りを出します。
 	</figcaption>

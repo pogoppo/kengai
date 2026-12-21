@@ -8,7 +8,7 @@ published: true
 ![リッジラインのイメージ](/images/articles/rope-work/ridgeline/final.webp)
 
 リッジラインとは木やポールなどの2点の間にピンと張ったロープのことです。  
-タープ張る際や、ランタンなどを吊るす物干しとしても活躍します。
+タープを張る際や、ランタンなどを吊るす物干しとしても活躍します。
 
 ここでは片方を[もやい結び](/article/rope-work/bowline-knot)で固定し、もう片方を[南京結び](/article/rope-work/truckers-hitch)でテンションをかけて固定する方法を紹介します。
 

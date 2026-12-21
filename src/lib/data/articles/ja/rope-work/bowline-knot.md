@@ -1,5 +1,5 @@
 ---
-title: 'もやい結び (Bowline Knot)'
+title: 'もやい結び（Bowline Knot）'
 description: 'ロープの末端にループを作る汎用的な結びです。'
 tags: ['ロープワーク基礎', 'キャンプ', '登山']
 thumbnail: '/images/articles/rope-work/bowline-knot/final.webp'
@@ -15,7 +15,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/bowline-knot/step1.webp" alt="もやい結びの手順1">
-  <figcaption>小さなループを作ります。重ね順に注意してください。</figcaption>
+  <figcaption>小さなループを作ります。重なり順に注意してください。</figcaption>
 </figure>
 
 <figure>

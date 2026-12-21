@@ -1,5 +1,5 @@
 ---
-title: "南京結び (Trucker's Hitch)"
+title: "南京結び（Trucker's Hitch）"
 description: 'テンションをかけやすいため、荷物の積載に有効な結び方です。'
 tags: ['キャンプ', 'トラッカーズ・ヒッチ', '万力結び', '輸送結び']
 thumbnail: '/images/articles/rope-work/truckers-hitch/final.webp'

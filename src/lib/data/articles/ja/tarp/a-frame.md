@@ -1,5 +1,5 @@
 ---
-title: 'Aフレーム (A-Frame)'
+title: 'Aフレーム（A-Frame）'
 description: 'ポールが不要な張り方です。'
 tags: ['タープ泊', 'フルクローズ', 'ポール不要']
 thumbnail: '/images/articles/tarp/a-frame/final.webp'
@@ -34,7 +34,7 @@ published: true
 
 ### プルージックコードとは
 
-プルージックコードはロープを輪にした物です。  
+プルージックコードはロープを輪にしたものです。  
 作り方は[二重テグス結び](/article/rope-work/double-fishermans-knot)を参照してください。
 
 <link-card category="rope-work" slug="double-fishermans-knot"></link-card>
@@ -60,7 +60,7 @@ published: true
 <figure>
   <img src="/images/articles/tarp/a-frame/step2.webp" alt="Aフレームの手順2" data-aspect-ratio="2/1">
   <figcaption>
-		A2・E2・A4・E4のループをペグから外し、代わりにA1をA2、E1をE2、A5をA4、E5をE4とそれぞれのペグに掛けなおして最後まで打ち込みます。
+		A2・E2・A4・E4のループをペグから外し、代わりにA1をA2、E1をE2、A5をA4、E5をE4とそれぞれのペグに掛け直して最後まで打ち込みます。
 	</figcaption>
 </figure>
 
@@ -68,7 +68,7 @@ published: true
   <img src="/images/articles/tarp/a-frame/step3.webp" alt="Aフレームの手順3" data-aspect-ratio="2/1">
   <figcaption>
 		木の間にリッジラインを張ります。説明のため、図では中央から少しずらしています。
-		<br/>後ほどタープを吊るすため、タープの頂点(C3)を伸ばして高さを確認し、少し高めに張ります。
+		<br/>後ほどタープを吊るすため、タープの頂点（C3）を伸ばして高さを確認し、少し高めに張ります。
 	</figcaption>
 </figure>
 
@@ -79,12 +79,12 @@ published: true
 <figure>
   <img src="/images/articles/tarp/a-frame/step4.webp" alt="Aフレームの手順4" data-aspect-ratio="2/1">
   <figcaption>
-		A3・C3・E3の位置の<strong>リッジラインに対して</strong>プルージックコードを<a href="/article/rope-work/prusik-knot">プルージック・ノット</a>で結び、ループにカラビナで接続します。
+		A3・C3・E3の位置の<strong>リッジラインに対して</strong>プルージックコードを<a href="/article/rope-work/prusik-knot">プルージック</a>で結び、ループにカラビナで接続します。
 		<br/>最後にC1・C5をペグダウンし、プルージックの位置を調整して張りを出したら完成です。
 	</figcaption>
 </figure>
 
-[プルージック・ノット](/article/rope-work/prusik-knot)はリッジライン上で位置をずらせるため、タープのたるみを後から簡単に調整できます。  
+[プルージック](/article/rope-work/prusik-knot)はリッジライン上で位置をずらせるため、タープのたるみを後から簡単に調整できます。  
 位置をずらす場合は結び目を滑らせて調整してください。
 
 <link-card category="rope-work" slug="prusik-knot"></link-card>
@@ -95,11 +95,11 @@ published: true
 
 ## 様々なアレンジ
 
-リッジラインに被せて浮かせる事で高さを確保したり、リッジラインの代わりにポールを使って設営するなど、様々なアレンジが可能です。
+リッジラインに被せて浮かせることで高さを確保したり、リッジラインの代わりにポールを使って設営するなど、様々なアレンジが可能です。
 
 ### リッジラインに被せて浮かせる
 
-ハンモックと組み合わせる際に良く使われます。
+ハンモックと組み合わせる際によく使われます。
 
 <figure>
   <img src="/images/articles/tarp/a-frame/final2.webp" alt="Aフレームの完成形2">

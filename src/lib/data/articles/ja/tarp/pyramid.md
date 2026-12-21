@@ -1,5 +1,5 @@
 ---
-title: 'ピラミッド張り (Pyramid)'
+title: 'ピラミッド張り（Pyramid）'
 description: '中央にポールを立て、ピラミッドのように立ち上げる張り方です。全方位からの風雨に強い形です。'
 tags: ['タープ泊', 'フルクローズ', 'ポール数:1本']
 published: true
