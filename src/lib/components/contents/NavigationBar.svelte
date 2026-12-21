@@ -32,7 +32,6 @@
 		display: flex;
 		width: fit-content;
 		margin-inline: auto;
-		background-color: var(--color-bg-reverse);
 		border-radius: 999px;
 		> li {
 			line-height: 0;
@@ -47,6 +46,9 @@
 			color: var(--color-fg-reverse);
 			font-size: 0.8rem;
 			font-weight: 900;
+			&:not([data-active='true']) {
+				background-color: var(--color-bg-reverse);
+			}
 			&[data-active='true'] {
 				background-color: var(--color-bg-tertiary);
 				pointer-events: none;
