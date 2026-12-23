@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
-import { MOCK_ARTICLES, MOCK_CATEGORY, MOCK_GROUP } from '../fixtures/test-data';
+import { MOCK_ARTICLES, MOCK_CATEGORY, MOCK_FEATURE } from '../fixtures/test-data';
 
 test.describe('ホームページ', () => {
 	test('タイトル・検索バー・特集・カテゴリが表示される', async ({ page }) => {
@@ -9,7 +9,9 @@ test.describe('ホームページ', () => {
 
 		await expect(page).toHaveTitle(/KENGAI/);
 		await expect(home.searchInput).toBeVisible();
-		await expect(home.featureLink(`/group/${MOCK_GROUP.slug}`)).toContainText(MOCK_GROUP.label);
+		const feature = home.featureLink(MOCK_FEATURE.href);
+		await expect(feature).toContainText(MOCK_FEATURE.label);
+		await expect(feature).toContainText(MOCK_FEATURE.description);
 		await expect(home.categoryLink(MOCK_CATEGORY.slug)).toContainText(MOCK_CATEGORY.label);
 	});
 
@@ -31,13 +33,13 @@ test.describe('ホームページ', () => {
 		await expect(page).toHaveURL('/');
 	});
 
-	test('特集からグループページへ遷移できる', async ({ page }) => {
+	test('特集からリンク先へ遷移できる', async ({ page }) => {
 		const home = new HomePage(page);
 		await home.goto('/');
 
-		await home.featureLink(`/group/${MOCK_GROUP.slug}`).click();
+		await home.featureLink(MOCK_FEATURE.href).click();
 
-		await expect(page).toHaveURL(`/group/${MOCK_GROUP.slug}`);
+		await expect(page).toHaveURL(MOCK_FEATURE.href);
 	});
 
 	test('カテゴリからカテゴリページへ遷移できる', async ({ page }) => {

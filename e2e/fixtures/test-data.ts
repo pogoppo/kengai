@@ -1,22 +1,28 @@
 /**
  * E2Eテストが依存する開発用データ（`_mock`）の定義。
  * 実記事の追加・変更でテストが壊れないよう、原則としてここにあるデータだけを使う。
- *
- * - 記事: src/lib/data/articles/ja/_mock/
- * - グループ: src/lib/data/groups/index.json
- * - 用語集: src/lib/data/dictionary/ja.json
- * - 表示名: src/i18n/ja.json
  */
+
+import messages from '../../src/i18n/ja.json' with { type: 'json' };
+import dictionary from '../../src/lib/data/dictionary/ja.json' with { type: 'json' };
+import features from '../../src/routes/(home)/_features.json' with { type: 'json' };
 
 export const MOCK_CATEGORY = {
 	slug: '_mock',
-	label: '開発用カテゴリ'
+	label: messages['category._mock.label']
 } as const;
 
 export const MOCK_GROUP = {
 	slug: '_mock',
-	label: '開発用グループ',
-	description: '開発用のダミーグループです'
+	label: messages['group._mock.label'],
+	description: messages['group._mock.description']
+} as const;
+
+export const MOCK_FEATURE = {
+	key: '_mock',
+	href: findFeature('_mock').href,
+	label: messages['home.feature._mock.label'],
+	description: messages['home.feature._mock.description']
 } as const;
 
 export const MOCK_ARTICLES = {
@@ -37,11 +43,17 @@ export const MOCK_ARTICLES = {
 } as const;
 
 export const MOCK_TERMS = {
-	example: { key: 'example', label: '開発用用語', description: 'これは開発用の用語です。' },
-	example2: { key: 'example2', label: '開発用用語2' }
+	example: { key: 'example', ...dictionary._mock.example },
+	example2: { key: 'example2', ...dictionary._mock.example2 }
 } as const;
 
 export const STORAGE_KEYS = {
 	favorites: 'kengai-favorites',
 	visited: 'kengai-visited'
 } as const;
+
+function findFeature(key: string) {
+	const feature = features.find((f) => f.key === key);
+	if (!feature) throw new Error(`特集 "${key}" が _features.json に見つかりません`);
+	return feature;
+}
