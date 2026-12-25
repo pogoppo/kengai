@@ -14,13 +14,13 @@ published: true
 ## 結び方
 
 <figure>
-  <img src="/images/articles/rope-work/half-hitch/step1.webp" alt="ひと結びの手順1" data-aspect-ratio="2/1">
-  <img src="/images/articles/rope-work/half-hitch/step2.webp" alt="ひと結びの手順2" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/half-hitch/step1.webp" alt="ひと結びの手順1">
+  <img src="/images/articles/rope-work/half-hitch/step2.webp" alt="ひと結びの手順2">
   <figcaption>ポールなどにロープを回し、<glossary-term category="rope-work" key="standing-part">本線</glossary-term>と交差させて<glossary-term category="rope-work" key="loop">ループ</glossary-term>を作ります。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/half-hitch/step3.webp" alt="ひと結びの手順3" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/half-hitch/step3.webp" alt="ひと結びの手順3">
   <figcaption>ループの中に<glossary-term category="rope-work" key="running-end">動端</glossary-term>を通し、本線を引いて締めて完成です。</figcaption>
 </figure>
 

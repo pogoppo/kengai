@@ -1,6 +1,6 @@
 ---
 title: '自在金具の使い方'
-description: 'ガイロープの張りを簡単に調整できる金具です。'
+description: 'ロープの張りを簡単に調整できる金具です。'
 tags: ['キャンプ', '自在']
 thumbnail: '/images/articles/rope-work/tensioner/base.webp'
 published: true
@@ -8,8 +8,8 @@ published: true
 
 ![自在金具のイメージ](/images/articles/rope-work/tensioner/base.webp)
 
-ガイロープの長さや張り具合を簡単に調整するための金具です。  
-テントやタープのガイロープに付けて使い、金具をスライドさせるだけで素早く張りを調整できます。
+ロープの長さや張り具合を簡単に調整するための金具です。  
+テントやタープのロープに付けて使い、金具をスライドさせるだけで素早く張りを調整できます。
 
 主に2つ穴タイプと3つ穴タイプがあります。
 

@@ -25,7 +25,9 @@ published: true
 | 4m × 4m        | 200 - 240cm  | 3.5m 以上        |
 
 表のガイロープの長さはポール側（A3・E3）の目安です。四隅のガイロープは1.5m程度でも十分です。  
-ガイロープは長さを調整できるよう、自在金具を付けるか[自在結び](/article/rope-work/taut-line-hitch)で結んでおくと便利です。
+ガイロープは長さを調整できるよう、[自在金具](/article/rope-work/tensioner)を付けるか[自在結び](/article/rope-work/taut-line-hitch)で結んでおくと便利です。
+
+<link-card category="rope-work" slug="tensioner"></link-card>
 
 <link-card category="rope-work" slug="taut-line-hitch"></link-card>
 

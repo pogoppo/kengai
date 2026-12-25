@@ -16,18 +16,18 @@ published: true
 ## 結び方
 
 <figure>
-  <img src="/images/articles/rope-work/square-knot/step1.webp" alt="本結びの手順1" data-aspect-ratio="2/1">
-  <img src="/images/articles/rope-work/square-knot/step2.webp" alt="本結びの手順2" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/square-knot/step1.webp" alt="本結びの手順1">
+  <img src="/images/articles/rope-work/square-knot/step2.webp" alt="本結びの手順2">
   <figcaption>2本のロープの<glossary-term category="rope-work" key="running-end">動端</glossary-term>同士を交差させ、巻き付けます。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/square-knot/step3.webp" alt="本結びの手順3" data-aspect-ratio="2/1">
-  <figcaption>そのまま片方のロープで<glossary-term category="rope-work" key="bight">バイト</glossary-term>を作ります。動端と<glossary-term category="rope-work" key="standing-part">本線</glossary-term>が同じ側に並ぶようにしてください。</figcaption>
+  <img src="/images/articles/rope-work/square-knot/step3.webp" alt="本結びの手順3">
+  <figcaption>そのまま片方のロープで<glossary-term category="rope-work" key="bight">バイト</glossary-term>を作ります。動端と<glossary-term category="rope-work" key="standing-part">本線</glossary-term>が並ぶようにしてください。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/square-knot/step4.webp" alt="本結びの手順4" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/square-knot/step4.webp" alt="本結びの手順4">
   <figcaption>もう片方の動端をバイトの中に通し、結び目を締めて完成です。</figcaption>
 </figure>
 
@@ -37,7 +37,7 @@ published: true
 
 ## 間違った結び方（縦結び）
 
-<figure data-variant="warning">
-  <img src="/images/articles/rope-work/square-knot/ng.webp" alt="本結びの間違った結び方" data-aspect-ratio="2/1">
+<figure>
+  <img src="/images/articles/rope-work/square-knot/ng.webp" alt="本結びの間違った結び方">
   <figcaption>重なり順を間違えると、ほどけやすい「縦結び」になります。</figcaption>
 </figure>

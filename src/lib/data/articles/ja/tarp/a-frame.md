@@ -58,14 +58,14 @@ published: true
 </figure>
 
 <figure>
-  <img src="/images/articles/tarp/a-frame/step2.webp" alt="Aフレームの手順2" data-aspect-ratio="2/1">
+  <img src="/images/articles/tarp/a-frame/step2.webp" alt="Aフレームの手順2">
   <figcaption>
 		A2・E2・A4・E4のループをペグから外し、代わりにA1をA2、E1をE2、A5をA4、E5をE4とそれぞれのペグに掛け直して最後まで打ち込みます。
 	</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/tarp/a-frame/step3.webp" alt="Aフレームの手順3" data-aspect-ratio="2/1">
+  <img src="/images/articles/tarp/a-frame/step3.webp" alt="Aフレームの手順3">
   <figcaption>
 		木の間にリッジラインを張ります。説明のため、図では中央から少しずらしています。
 		<br/>後ほどタープを吊るすため、タープの頂点（C3）を伸ばして高さを確認し、少し高めに張ります。
@@ -77,7 +77,7 @@ published: true
 <link-card category="rope-work" slug="ridgeline"></link-card>
 
 <figure>
-  <img src="/images/articles/tarp/a-frame/step4.webp" alt="Aフレームの手順4" data-aspect-ratio="2/1">
+  <img src="/images/articles/tarp/a-frame/step4.webp" alt="Aフレームの手順4">
   <figcaption>
 		A3・C3・E3の位置の<strong>リッジラインに対して</strong>プルージックコードを<a href="/article/rope-work/prusik-knot">プルージック</a>で結び、ループにカラビナで接続します。
 		<br/>最後にC1・C5をペグダウンし、プルージックの位置を調整して張りを出したら完成です。

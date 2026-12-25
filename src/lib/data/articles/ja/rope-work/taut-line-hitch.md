@@ -16,17 +16,17 @@ published: true
 ## 結び方
 
 <figure>
-  <img src="/images/articles/rope-work/taut-line-hitch/step1.webp" alt="自在結びの手順1" data-aspect-ratio="4/3">
+  <img src="/images/articles/rope-work/taut-line-hitch/step1.webp" alt="自在結びの手順1">
   <figcaption>ポールやペグにロープの<glossary-term category="rope-work" key="running-end">動端</glossary-term>を掛けます。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/taut-line-hitch/step2.webp" alt="自在結びの手順2" data-aspect-ratio="4/3">
+  <img src="/images/articles/rope-work/taut-line-hitch/step2.webp" alt="自在結びの手順2">
   <figcaption><glossary-term category="rope-work" key="standing-part">本線</glossary-term>の上を通し、<glossary-term category="rope-work" key="loop">ループ</glossary-term>の内側に向かって本線に<strong>2回</strong>巻き付けます。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/taut-line-hitch/step3.webp" alt="自在結びの手順3" data-aspect-ratio="4/3">
+  <img src="/images/articles/rope-work/taut-line-hitch/step3.webp" alt="自在結びの手順3">
   <img src="/images/articles/rope-work/taut-line-hitch/step4.webp" alt="自在結びの手順4">
   <figcaption>そのまま上を通りつつ、本線に<a href="/article/rope-work/half-hitch">ひと結び</a>を作り、締めて完成です。</figcaption>
 </figure>
@@ -35,18 +35,21 @@ published: true
 
 ![自在結びの完成形](/images/articles/rope-work/taut-line-hitch/final.webp)
 
-## 日本の「自在結び」
-
-日本では最初に[ひと結び](/article/rope-work/half-hitch)を加えた結び方が一般的です。  
-信頼性は上がりますが、やや複雑になります。
-
-<figure>
-  <img src="/images/articles/rope-work/taut-line-hitch/advanced.webp" alt="日本式の差分">
-  <figcaption>最初にひと結びを行います。その後の手順は同じです。</figcaption>
-</figure>
-
-## 調整方法
+### 調整方法
 
 結び目を上下に滑らせることで調整できます。
 
 ![自在結び調整方法のイメージ](/images/articles/rope-work/taut-line-hitch/howto.webp)
+
+### 日本の「自在結び」
+
+日本では最初に[ひと結び](/article/rope-work/half-hitch)を加えた結び方が一般的です。  
+信頼性は上がりますが、やや複雑になります。
+
+![日本式自在結びの完成形](/images/articles/rope-work/taut-line-hitch/advanced.webp)
+
+## 自在金具
+
+同じような機能を持つ[自在金具](/article/rope-work/tensioner)という道具も存在します。
+
+<link-card category="rope-work" slug="tensioner"></link-card>

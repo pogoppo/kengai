@@ -15,18 +15,18 @@ published: true
 ## 結び方
 
 <figure>
-  <img src="/images/articles/rope-work/constrictor-knot/step1.webp" alt="固め結びの手順1" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/constrictor-knot/step1.webp" alt="固め結びの手順1">
   <figcaption>棒に対して1回巻き付けます。重なり順に注意してください。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/constrictor-knot/step2.webp" alt="固め結びの手順2" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/constrictor-knot/step2.webp" alt="固め結びの手順2">
   <figcaption>もう一度棒に巻き付けます。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/constrictor-knot/step3.webp" alt="固め結びの手順3" data-aspect-ratio="2/1">
-  <img src="/images/articles/rope-work/constrictor-knot/step4.webp" alt="固め結びの手順4" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/constrictor-knot/step3.webp" alt="固め結びの手順3">
+  <img src="/images/articles/rope-work/constrictor-knot/step4.webp" alt="固め結びの手順4">
   <figcaption><glossary-term category="rope-work" key="standing-part">本線</glossary-term>の上を通し、結び目を締めて完成です。</figcaption>
 </figure>
 

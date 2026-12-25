@@ -15,7 +15,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/figure-eight/step1.webp" alt="八の字結びの手順1">
-  <figcaption><glossary-term category="rope-work" key="running-end">動端</glossary-term>を長めに取ります。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="running-end">動端</glossary-term>側を長めに残し、<glossary-term category="rope-work" key="bight">バイト</glossary-term>を作ります。</figcaption>
 </figure>
 
 <figure>

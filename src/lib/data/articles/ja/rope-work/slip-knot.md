@@ -13,14 +13,14 @@ published: true
 ## 結び方
 
 <figure>
-  <img src="/images/articles/rope-work/slip-knot/step1.webp" alt="引き解け結びの手順1" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/slip-knot/step1.webp" alt="引き解け結びの手順1">
   <figcaption>
     図のように内側に<glossary-term category="rope-work" key="loop">ループ</glossary-term>を作ります。位置や重なり順に注意してください。
   </figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/slip-knot/step2.webp" alt="引き解け結びの手順2" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/slip-knot/step2.webp" alt="引き解け結びの手順2">
   <img src="/images/articles/rope-work/slip-knot/step3.webp" alt="引き解け結びの手順3">
   <figcaption>赤いマーカーの部分を<glossary-term category="rope-work" key="bight">バイト</glossary-term>にしてループの下から通し、<glossary-term category="rope-work" key="standing-part">本線</glossary-term>を引いて締めて完成です。</figcaption>
 </figure>

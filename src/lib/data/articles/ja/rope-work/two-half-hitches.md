@@ -16,23 +16,25 @@ published: true
 ## 結び方
 
 <figure>
-  <img src="/images/articles/rope-work/two-half-hitches/step1.webp" alt="ふた結びの手順1" data-aspect-ratio="3/2">
+  <img src="/images/articles/rope-work/two-half-hitches/step1.webp" alt="ふた結びの手順1">
   <figcaption>ポールやリングにロープの<glossary-term category="rope-work" key="running-end">動端</glossary-term>を掛けます。</figcaption>
 </figure>
 
 ここからは<glossary-term category="rope-work" key="standing-part">本線</glossary-term>に対して[巻き結び](/article/rope-work/clove-hitch)を行います。
 
 <figure>
-  <img src="/images/articles/rope-work/two-half-hitches/step2.webp" alt="ふた結びの手順2" data-aspect-ratio="3/2">
-  <img src="/images/articles/rope-work/two-half-hitches/step3.webp" alt="ふた結びの手順3" data-aspect-ratio="3/2">
+  <img src="/images/articles/rope-work/two-half-hitches/step2.webp" alt="ふた結びの手順2">
+  <img src="/images/articles/rope-work/two-half-hitches/step3.webp" alt="ふた結びの手順3">
   <figcaption>
 	  本線に対して1回巻き付けます。重なり順に注意してください。
     <br/>ここで2回巻き付けると<a href="/article/rope-work/taut-line-hitch">自在結び</a>になります。
 	</figcaption>
 </figure>
 
+<link-card category="rope-work" slug="taut-line-hitch"></link-card>
+
 <figure>
-  <img src="/images/articles/rope-work/two-half-hitches/step4.webp" alt="ふた結びの手順4" data-aspect-ratio="3/2">
+  <img src="/images/articles/rope-work/two-half-hitches/step4.webp" alt="ふた結びの手順4">
   <figcaption>もう一度巻き付けます。巻き付ける際に動端をロープの間に通し、そのまま締めて完成です。</figcaption>
 </figure>
 

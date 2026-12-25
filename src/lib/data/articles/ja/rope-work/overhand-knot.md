@@ -18,12 +18,12 @@ published: true
 ## 結び方
 
 <figure>
-  <img src="/images/articles/rope-work/overhand-knot/step1.webp" alt="止め結びの手順1" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/overhand-knot/step1.webp" alt="止め結びの手順1">
   <figcaption><glossary-term category="rope-work" key="loop">ループ</glossary-term>を作ります。</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/articles/rope-work/overhand-knot/step2.webp" alt="止め結びの手順2" data-aspect-ratio="2/1">
+  <img src="/images/articles/rope-work/overhand-knot/step2.webp" alt="止め結びの手順2">
   <figcaption><glossary-term category="rope-work" key="running-end">動端</glossary-term>をループに通し、締めて完成です。</figcaption>
 </figure>
 

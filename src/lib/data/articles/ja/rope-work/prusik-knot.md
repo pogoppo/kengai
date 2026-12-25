@@ -38,7 +38,7 @@ published: true
 
 ## 結び方（ストレート）
 
-ループ状にしていないロープで結ぶ方法です。
+通常のロープで結ぶ方法です。
 
 <figure>
   <img src="/images/articles/rope-work/prusik-knot/step2-1.webp" alt="プルージックの手順（ストレート）1">

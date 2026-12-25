@@ -15,7 +15,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/alpine-butterfly-loop/step1.webp" alt="中間者結びの手順1">
-  <figcaption>ロープの中間からある程度の長さを取り出します。</figcaption>
+  <figcaption>ロープの中間で、長めの<glossary-term category="rope-work" key="bight">バイト</glossary-term>を作ります。</figcaption>
 </figure>
 
 <figure>
@@ -30,7 +30,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/alpine-butterfly-loop/step4.webp" alt="中間者結びの手順4">
-  <figcaption>赤いマーカーの部分を<glossary-term category="rope-work" key="bight">バイト</glossary-term>にして2つのループの間に下から通し、結び目を締めて完成です。</figcaption>
+  <figcaption>赤いマーカーの部分をバイトにして2つのループの間に下から通し、結び目を締めて完成です。</figcaption>
 </figure>
 
 ## 完成形

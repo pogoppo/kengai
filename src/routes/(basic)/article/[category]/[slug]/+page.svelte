@@ -188,15 +188,6 @@
 			border-radius: 0.5rem;
 			box-shadow: 0px 0px 4px #ddd;
 			object-fit: cover;
-			&[data-aspect-ratio='2/1'] {
-				aspect-ratio: 2 / 1;
-			}
-			&[data-aspect-ratio='3/2'] {
-				aspect-ratio: 3 / 2;
-			}
-			&[data-aspect-ratio='4/3'] {
-				aspect-ratio: 4 / 3;
-			}
 		}
 		:global(figure) {
 			display: grid;
@@ -205,9 +196,6 @@
 			margin-inline-start: calc((100% - 100cqw) / 2);
 			padding: 1rem;
 			background-color: var(--color-bg-secondary);
-			&[data-variant='warning'] {
-				background-color: var(--color-warning);
-			}
 			> :global(img) {
 				background-color: var(--color-bg-primary);
 				box-shadow: none;
