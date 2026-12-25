@@ -3,6 +3,9 @@
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
+	"engines": {
+		"node": "26.x"
+	},
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
@@ -24,7 +27,7 @@
 		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/load-config": "^0.2.4",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
-		"@types/node": "^22",
+		"@types/node": "^26",
 		"@vitest/browser-playwright": "^5.1.2",
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
