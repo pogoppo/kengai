@@ -255,7 +255,9 @@
 			}
 		}
 		:global(youtube-embed) {
+			display: block;
 			width: 100cqw;
+			aspect-ratio: 16 / 9;
 			margin-inline-start: calc((100% - 100cqw) / 2);
 		}
 	}

@@ -55,8 +55,8 @@
 		align-items: flex-end;
 		justify-content: center;
 		gap: 1rem;
-		width: 100%;
-		max-width: 320px;
+		width: 320px;
+		max-width: 100%;
 	}
 	.error-heading {
 		grid-area: heading;

@@ -44,8 +44,8 @@
 	.modal-search-image {
 		> img {
 			display: block;
-			width: 100%;
-			max-width: 280px;
+			width: 280px;
+			max-width: 100%;
 			height: auto;
 		}
 	}
