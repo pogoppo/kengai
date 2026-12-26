@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/env';
-	import { onNavigate } from '$app/navigation';
+	import { afterNavigate, onNavigate } from '$app/navigation';
 
 	import 'kiso.css';
 
@@ -9,12 +9,15 @@
 
 	import Toast from '#lib/components/layouts/Toast.svelte';
 	import { defineWebComponents } from '#lib/components/web-components/index.js';
+	import { trackPageView } from '#lib/utils/analytics.js';
 
 	let { children } = $props();
 
 	if (browser) {
 		defineWebComponents();
 	}
+
+	afterNavigate(trackPageView);
 
 	onNavigate((navigation) => {
 		if (!document.startViewTransition) return;

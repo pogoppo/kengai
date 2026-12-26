@@ -78,6 +78,11 @@
 		"title": "その他",
 		"items": [
 			{
+				"id": "analytics",
+				"summary": "アクセス解析について",
+				"content": "サイトの改善のため、Googleアナリティクスでアクセス状況を計測しています。計測にはCookieを使用し、閲覧したページやおおよその地域、端末の種類などの情報がGoogleに送信されます。個人を特定する情報は含まれません。オフラインで利用しているときは計測用のスクリプトを読み込まず、送信もしません。データの取り扱いについては<a href='https://policies.google.com/technologies/partner-sites?hl=ja' target='_blank'>Googleのポリシー</a>をご覧ください。"
+			},
+			{
 				"id": "github-repo",
 				"summary": "GitHubリポジトリ",
 				"content": "<a href='//github.com/pogoppo/kengai' target='_blank'>github.com/pogoppo/kengai</a>"
