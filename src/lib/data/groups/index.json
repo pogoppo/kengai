@@ -66,6 +66,9 @@
 					},
 					{
 						"slug": "adirondack"
+					},
+					{
+						"slug": "a-frame"
 					}
 				]
 			},
@@ -86,6 +89,18 @@
 					},
 					{
 						"slug": "siberian-hitch"
+					},
+					{
+						"slug": "double-fishermans-knot"
+					},
+					{
+						"slug": "truckers-hitch"
+					},
+					{
+						"slug": "ridgeline"
+					},
+					{
+						"slug": "tensioner"
 					}
 				]
 			}
