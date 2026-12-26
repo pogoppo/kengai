@@ -1,5 +1,5 @@
 import { PUBLIC_SITE_URL } from '$app/env/public';
-import { m } from '#lib/paraglide/messages.js';
+import { m } from '#lib/i18n/messages.js';
 import { absoluteUrl } from '#lib/utils/url.js';
 import { categoryLabel } from '#lib/utils/category.js';
 import type { ArticleSummary } from '#lib/types/article.js';

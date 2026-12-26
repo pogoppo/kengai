@@ -6,7 +6,7 @@ import {
 	faTent,
 	faGear
 } from '@fortawesome/free-solid-svg-icons';
-import { unsafeMessages } from './i18n';
+import { unsafeMessages } from '#lib/i18n/messages.js';
 
 const CATEGORY_ICONS: Record<string, IconDefinition> = {
 	_mock: faGear,

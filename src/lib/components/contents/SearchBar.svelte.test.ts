@@ -1,7 +1,7 @@
 import { describe, test, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page, userEvent } from 'vitest/browser';
-import { m } from '#lib/paraglide/messages.js';
+import { m } from '#lib/i18n/messages.js';
 import SearchBar from './SearchBar.svelte';
 
 describe('SearchBar', () => {

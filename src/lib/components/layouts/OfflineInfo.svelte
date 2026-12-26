@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faCheck, faExclamationTriangle, faGear } from '@fortawesome/free-solid-svg-icons';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import { register, REGISTRATION_FILE } from '#lib/utils/offline.js';
 	import ButtonBasic from '#lib/components/contents/ButtonBasic.svelte';
 

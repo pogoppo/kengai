@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import { categoryLabel, categoryIcon } from '#lib/utils/category.js';
 	import ArticleList from '#lib/components/contents/ArticleList.svelte';
 	import SectionBasic from '#lib/components/layouts/SectionBasic.svelte';

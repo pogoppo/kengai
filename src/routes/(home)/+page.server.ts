@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
 import type { Path } from '$app/types';
 import { articleRepository } from '#lib/repositories/article.js';
-import { unsafeMessages } from '#lib/utils/i18n.js';
+import { unsafeMessages } from '#lib/i18n/messages.js';
 import featuresData from './_features.json';
 
 const PRIORITIZED = ['_mock', 'tarp', 'rope-work'];

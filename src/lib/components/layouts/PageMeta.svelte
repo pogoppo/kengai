@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import { absoluteUrl } from '#lib/utils/url.js';
 	import { serializeJsonLd } from '#lib/utils/json-ld.js';
 	import type { StructuredData } from '#lib/utils/structured-data.js';

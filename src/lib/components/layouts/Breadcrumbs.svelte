@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import type { Path } from '$app/types';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 	import Icon from '#lib/components/contents/Icon.svelte';
 	import { breadcrumbSchema } from '#lib/utils/structured-data.js';

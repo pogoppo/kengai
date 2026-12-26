@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import GlobalHeader from './GlobalHeader.svelte';
 import { VISITED_STORAGE_KEY } from '#lib/stores/visited.svelte.js';
-import { m } from '#lib/paraglide/messages.js';
+import { m } from '#lib/i18n/messages.js';
 
 describe('GlobalHeader', () => {
 	beforeEach(() => {

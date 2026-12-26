@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { faStar, faTrashCan } from '@fortawesome/free-solid-svg-icons';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import Breadcrumbs from '#lib/components/layouts/Breadcrumbs.svelte';
 	import ArticleList from '#lib/components/contents/ArticleList.svelte';
 	import ButtonBasic from '#lib/components/contents/ButtonBasic.svelte';

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import logo from '#lib/assets/app-logo.svg';
 	import { visitedState } from '#lib/stores/visited.svelte.js';
 	import OfflineInfo from './OfflineInfo.svelte';

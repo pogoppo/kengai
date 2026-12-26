@@ -2,7 +2,7 @@ import { describe, test, expect, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import Breadcrumbs from './Breadcrumbs.svelte';
-import { m } from '#lib/paraglide/messages.js';
+import { m } from '#lib/i18n/messages.js';
 
 // ブラウザモードでは `$app/env/public` の開発用ランタイムが初期化されないため
 vi.mock('$app/env/public', () => ({

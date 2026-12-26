@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import type { PageData } from './$types';
 	import { unregister } from '#lib/utils/offline.js';
 	import Breadcrumbs from '#lib/components/layouts/Breadcrumbs.svelte';

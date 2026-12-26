@@ -2,18 +2,17 @@
 
 ## Project Overview
 
-This is a **SvelteKit** application using **Svelte 5** with internationalization (i18n) support via **Paraglide JS**. The project follows SvelteKit conventions and uses TypeScript throughout.
+This is a **SvelteKit** application using **Svelte 5** with a small in-house internationalization (i18n) helper. The project follows SvelteKit conventions and uses TypeScript throughout.
 
 ## Architecture & Key Patterns
 
 ### Internationalization (i18n)
 
-- **Paraglide JS** handles i18n with Japanese (`ja`) as the only locale (strategy: cookie → globalVariable → baseLocale; no URL-based locale prefixes)
-- Message files: [src/i18n/ja.json](src/i18n/ja.json)
-- Configuration: [project.inlang/settings.json](project.inlang/settings.json)
-- Generated runtime at `#lib/paraglide/` (auto-generated, don't edit manually)
-- The whole site is prerendered with a single locale, so there is no server-side i18n middleware; `<html lang="ja">` is set directly in [src/app.html](src/app.html)
-- If more locales are added, add `paraglideMiddleware` in `src/hooks.server.ts` (and `%paraglide.lang%` in `app.html`); for URL-based locales (e.g. `/en/...`) also add a `reroute` hook in `src/hooks.ts` using `deLocalizeUrl()` and use `localizeHref()` for links
+- Japanese (`ja`) is the only locale; messages live in [src/i18n/ja.json](src/i18n/ja.json)
+- Use `m` from [src/lib/i18n/messages.ts](src/lib/i18n/messages.ts): `m['key']()`, or `m['key']({ label })` to fill `{label}` placeholders
+  - Keys are type-checked against `ja.json`; placeholder params are not
+  - Use `unsafeMessages(key)` only for dynamically built keys (falls back to the key itself)
+- The whole site is prerendered with a single locale; `<html lang="ja">` is set directly in [src/app.html](src/app.html)
 
 ### Testing Strategy
 
@@ -39,7 +38,7 @@ Run tests with:
 ### File Extensions & Preprocessors
 
 - Uses `vitePreprocess()` preprocessor
-- Article content is managed in Markdown files with frontmatter, processed via `gray-matter`
+- Article content is managed in Markdown files with frontmatter, parsed by [src/lib/utils/frontmatter.ts](src/lib/utils/frontmatter.ts) (a YAML subset: one `key: value` per line; quoted/plain strings, booleans, numbers, `[...]` arrays)
 
 ### Deployment
 
@@ -87,10 +86,8 @@ When working with Svelte code:
 ## Project-Specific Conventions
 
 - Vitest requires assertions (`expect.requireAssertions: true`)
-- Generated paraglide files are in `src/lib/paraglide/` - reference but don't modify
 - Type definitions in [src/app.d.ts](src/app.d.ts) extend SvelteKit types
 - Path aliases handled by SvelteKit config, `#lib` maps to `src/lib`
-- Uses `vite-plugin-devtools-json` for development tooling
 
 ## Using the Svelte MCP Server
 

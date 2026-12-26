@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import { categoryIcon, categoryLabel } from '#lib/utils/category.js';
 	import { createSearchURL } from '#lib/utils/search.js';
 	import SectionBasic from '#lib/components/layouts/SectionBasic.svelte';

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faCircleChevronRight } from '@fortawesome/free-solid-svg-icons';
 	import GlobalHeader from '#lib/components/layouts/GlobalHeader.svelte';

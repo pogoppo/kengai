@@ -1,4 +1,4 @@
-import { unsafeMessages } from '#lib/utils/i18n.js';
+import { unsafeMessages } from '#lib/i18n/messages.js';
 import indexData from './index.json';
 import type { Group } from '#lib/types/group.js';
 

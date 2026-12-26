@@ -1,10 +1,10 @@
 import { articleRepository } from '#lib/repositories/article.js';
-import matter from 'gray-matter';
 import { marked } from 'marked';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
 import type { ArticleSummary } from '#lib/types/article.js';
 import { enhanceArticleImages } from './article-images.server';
+import { parseFrontmatter } from '#lib/utils/frontmatter.js';
 
 export class ArticleServiceError extends Error {
 	constructor(
@@ -38,7 +38,7 @@ export const getArticle = async (
 		const fileContent = await readFile(filePath, 'utf-8');
 
 		// フロントマターとコンテンツを分離
-		const { content } = matter(fileContent);
+		const { content } = parseFrontmatter(fileContent);
 
 		// markedでMarkdownをHTMLに変換
 		const htmlContent = await marked(content);

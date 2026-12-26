@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import Toast from './Toast.svelte';
 import { toastState } from '#lib/stores/toast.svelte.js';
-import { m } from '#lib/paraglide/messages.js';
+import { m } from '#lib/i18n/messages.js';
 
 describe('Toast', () => {
 	beforeEach(() => {

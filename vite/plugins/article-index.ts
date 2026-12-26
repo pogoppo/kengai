@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import matter from 'gray-matter';
+import { parseFrontmatter } from '../../src/lib/utils/frontmatter.ts';
 import type { Plugin } from 'vite';
 
 interface ArticleBase {
@@ -17,16 +17,14 @@ interface ArticleIndex extends ArticleBase {
 	category: string;
 }
 
-interface ArticleFrontmatter extends Omit<ArticleBase, 'date' | 'updated'> {
+interface ArticleFrontmatter extends ArticleBase {
 	published: boolean;
-	date?: string | Date;
-	updated?: string | Date;
 }
 
-function normalizeDate(value: string | Date | undefined): string | undefined {
+function normalizeDate(value: string | undefined): string | undefined {
 	if (!value) return undefined;
 
-	const date = value instanceof Date ? value : new Date(value);
+	const date = new Date(value);
 	if (Number.isNaN(date.getTime())) return undefined;
 
 	return date.toISOString().slice(0, 10);
@@ -86,8 +84,8 @@ export async function buildArticleIndex(): Promise<void> {
 		const content = fs.readFileSync(filePath, 'utf-8');
 
 		try {
-			const { data } = matter(content);
-			const fm = data as ArticleFrontmatter;
+			const { data } = parseFrontmatter(content);
+			const fm = data as unknown as ArticleFrontmatter;
 
 			if (fm.published) {
 				const filename = path.basename(filePath, '.md');

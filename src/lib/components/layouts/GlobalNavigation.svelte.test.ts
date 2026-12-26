@@ -3,7 +3,7 @@ import { render } from 'vitest-browser-svelte';
 import { page as user } from 'vitest/browser';
 import GlobalNavigation from './GlobalNavigation.svelte';
 import { toastState } from '#lib/stores/toast.svelte.js';
-import { m } from '#lib/paraglide/messages.js';
+import { m } from '#lib/i18n/messages.js';
 
 const mocks = vi.hoisted(() => ({
 	pathname: '/',

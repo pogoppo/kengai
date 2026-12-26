@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import { createSearchURL } from '#lib/utils/search.js';
 	import { modalState } from '#lib/stores/modal.svelte.js';
 	import SearchBar from '#lib/components/contents/SearchBar.svelte';

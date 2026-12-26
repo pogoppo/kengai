@@ -2,7 +2,7 @@
 	import { createRawSnippet, mount, unmount, type ComponentProps } from 'svelte';
 	import { page } from '$app/state';
 	import type { Path } from '$app/types';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import {
 		faHome,
 		faStar,

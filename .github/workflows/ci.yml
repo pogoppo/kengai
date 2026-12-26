@@ -23,7 +23,7 @@ jobs:
           node-version: '26'
           cache: 'npm'
       - run: npm ci
-      - run: npm run build # ビルド時に生成されるファイル(paraglide等)を使用するため
+      - run: npm run build # ビルド時に生成されるファイル(記事インデックス等)を使用するため
       - run: npm run lint
       - run: npm run check
       - run: npx playwright install --with-deps chromium

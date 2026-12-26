@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
-import { parse } from 'node-html-parser';
 import {
 	enhanceArticleImages,
+	parseImgAttributes,
 	readStaticImageDimensions,
 	type DimensionResolver
 } from './article-images.server';
@@ -12,9 +12,7 @@ const resolver: DimensionResolver = vi.fn(async (src: string) =>
 
 /** 出力HTMLの `<img>` の属性を順に取り出す */
 const imgAttributes = (html: string) =>
-	parse(html)
-		.querySelectorAll('img')
-		.map((img) => img.attributes);
+	Array.from(html.matchAll(/<img\b[^>]*>/gi), ([tag]) => parseImgAttributes(tag));
 
 describe('enhanceArticleImages', () => {
 	it('1枚目にfetchpriority="high"、2枚目以降にloading="lazy"を付与すること', async () => {
@@ -72,6 +70,14 @@ describe('enhanceArticleImages', () => {
 			decoding: 'async',
 			fetchpriority: 'high'
 		});
+	});
+
+	it('自己終了タグやシングルクォートの属性を保ったまま属性を追加すること', async () => {
+		const html = `<img src='/images/a.webp' alt='A "quote"' />`;
+
+		expect(await enhanceArticleImages(html, resolver)).toBe(
+			`<img src='/images/a.webp' alt='A "quote"' width="1024" height="576" decoding="async" fetchpriority="high" />`
+		);
 	});
 
 	it('画像以外のHTMLは変更しないこと', async () => {

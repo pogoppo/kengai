@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 	import Breadcrumbs from '#lib/components/layouts/Breadcrumbs.svelte';
 	import PageMeta from '#lib/components/layouts/PageMeta.svelte';
 	import { articleSchema } from '#lib/utils/structured-data.js';

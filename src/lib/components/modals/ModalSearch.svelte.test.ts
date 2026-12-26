@@ -5,7 +5,7 @@ import ModalSearch from './ModalSearch.svelte';
 import { modalState } from '#lib/stores/modal.svelte.js';
 import { goto } from '$app/navigation';
 import { createSearchURL } from '#lib/utils/search.js';
-import { m } from '#lib/paraglide/messages.js';
+import { m } from '#lib/i18n/messages.js';
 
 vi.mock('$app/navigation', () => ({
 	goto: vi.fn()

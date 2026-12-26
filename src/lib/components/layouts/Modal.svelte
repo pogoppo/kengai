@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import Icon from '#lib/components/contents/Icon.svelte';
 	import { faXmark } from '@fortawesome/free-solid-svg-icons';
-	import { m } from '#lib/paraglide/messages.js';
+	import { m } from '#lib/i18n/messages.js';
 
 	interface ModalProps {
 		open?: boolean;

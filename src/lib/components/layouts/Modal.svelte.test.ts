@@ -2,7 +2,7 @@ import { describe, test, expect } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import Modal from './Modal.svelte';
-import { m } from '#lib/paraglide/messages.js';
+import { m } from '#lib/i18n/messages.js';
 
 describe('Modal', () => {
 	test('デフォルトではダイアログは表示されない', async () => {
