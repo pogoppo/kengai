@@ -15,7 +15,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/bowline-knot/step1.webp" alt="もやい結びの手順1">
-  <figcaption>小さなループを作ります。重なり順に注意してください。</figcaption>
+  <figcaption><glossary-term category="rope-work" key="standing-part">本線</glossary-term>の内側にループを作ります。重なり順に注意してください。</figcaption>
 </figure>
 
 <figure>
@@ -25,7 +25,7 @@ published: true
 
 <figure>
   <img src="/images/articles/rope-work/bowline-knot/step3.webp" alt="もやい結びの手順3">
-  <figcaption><glossary-term category="rope-work" key="standing-part">本線</glossary-term>の下を通します。</figcaption>
+  <figcaption>本線の下を通します。</figcaption>
 </figure>
 
 <figure>

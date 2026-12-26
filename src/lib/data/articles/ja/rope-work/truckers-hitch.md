@@ -13,6 +13,8 @@ published: true
 
 この結びには様々なアレンジがありますが、ここでは[引き解け結び](/article/rope-work/slip-knot)を使った方法を紹介します。
 
+<link-card category="rope-work" slug="slip-knot"></link-card>
+
 ## 結び方
 
 ※ロープの片方（図だと上部）は固定されているものとします。
@@ -21,6 +23,8 @@ published: true
   <img src="/images/articles/rope-work/truckers-hitch/step1.webp" alt="南京結びの手順1">
   <figcaption>ロープの途中に<a href="/article/rope-work/slip-knot">引き解け結び</a>で<glossary-term category="rope-work" key="loop">ループ</glossary-term>を作ります。</figcaption>
 </figure>
+
+<link-card category="rope-work" slug="slip-knot"></link-card>
 
 <figure>
   <img src="/images/articles/rope-work/truckers-hitch/step2.webp" alt="南京結びの手順2">

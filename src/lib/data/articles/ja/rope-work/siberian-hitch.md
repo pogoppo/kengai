@@ -11,6 +11,8 @@ published: true
 ポールやリングに素早く結べる[引き解け結び](/article/rope-work/slip-knot)の一種です。  
 <glossary-term category="rope-work" key="running-end">動端</glossary-term>を引くだけでほどけるため、タープの設営など、ロープを後で外す場面で便利です。
 
+<link-card category="rope-work" slug="slip-knot"></link-card>
+
 ## 結び方
 
 <figure>
